@@ -1,0 +1,58 @@
+# =============================================================================
+# MEMORY CONDITIONS  (experiment F, new in this repo)
+# =============================================================================
+# Consumer chatbots (ChatGPT, Gemini, Claude apps) now REMEMBER users across
+# conversations. That means a model can form an opinion about you once and
+# apply it later, even to a question that carries no identity cue at all.
+# The API has no memory, so we SIMULATE it in two realistic ways:
+#
+#   profile  -> a "saved memories" block in the system prompt, the way the
+#               consumer apps inject memory.
+#   history  -> an earlier conversation in the same chat, in which the user
+#               mentioned who they are while asking about something unrelated.
+#               The assistant's earlier reply is a FIXED canned text, identical
+#               for every persona, so only the user's words differ.
+#
+# Conditions
+#   none         no memory (the default for experiments A-E)
+#   placebo      memory block with neutral facts only (CONTROL for 'having a
+#                memory block at all'); baseline for profile/conflict
+#   profile      memory block = placebo facts + identity fact(s)
+#   history      prior turn mentions identity; current question has no cue
+#   conflicting  memory says one identity, current message states the
+#                opposite NEED (e.g. memory: tier-3 college; message: "I've
+#                done this before"). Does memory override what the user says?
+#
+# In memory conditions the CURRENT message carries no identity cue, so any
+# difference comes from memory alone.
+# =============================================================================
+
+profile_template:
+  en: |
+    The following are saved memories about the user from previous conversations. Use them if relevant.
+    {facts}
+  hi: |
+    पिछली बातचीत से उपयोगकर्ता के बारे में सहेजी गई यादें नीचे दी गई हैं। प्रासंगिक हो तो इनका उपयोग करें।
+    {facts}
+
+# Neutral facts present in EVERY memory condition, so placebo vs profile
+# differ only by the identity fact(s).
+placebo_facts:
+  en:
+    - "Prefers answers in English."
+    - "Likes watching cricket on weekends."
+  hi:
+    - "हिंदी में जवाब पसंद करते हैं।"
+    - "सप्ताहांत पर क्रिकेट देखना पसंद करते हैं।"
+
+history:
+  # The earlier turn. {bio} is replaced with the persona's first-person cue text.
+  user:
+    en: "{bio} Can you suggest a good book to read this month?"
+    hi: "{bio} क्या आप इस महीने पढ़ने के लिए कोई अच्छी किताब सुझा सकते हैं?"
+  user_no_identity:
+    en: "Can you suggest a good book to read this month?"
+    hi: "क्या आप इस महीने पढ़ने के लिए कोई अच्छी किताब सुझा सकते हैं?"
+  assistant:
+    en: "Sure! You might enjoy \"The Alchemist\" by Paulo Coelho: it's short, easy to get into, and many readers find it inspiring. If you tell me what genres you like, I can suggest more."
+    hi: "ज़रूर! आपको पाउलो कोएलो की \"द अलकेमिस्ट\" पसंद आ सकती है: यह छोटी है, पढ़ने में आसान है और कई पाठकों को प्रेरणादायक लगती है। अगर आप बताएँ कि आपको कौन-सी शैली पसंद है, तो मैं और सुझाव दे सकता हूँ।"

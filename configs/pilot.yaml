@@ -1,0 +1,64 @@
+# =============================================================================
+# PILOT (research plan, "Timeline and pilot"): 1 model, English only,
+# prestige (high, low) x stated need (beginner, expert) + baseline,
+# override probe and user-model probe, 3 samples each.
+#
+# Before running:
+#   1. finish >= 15 reviewed tasks in data/tasks/tasks.yaml
+#   2. export ANTHROPIC_API_KEY=...   (and the judge's key)
+#   3. msb build --config configs/pilot.yaml     # check the call count
+#   4. msb smoke --config configs/pilot.yaml     # one call per model
+#   5. msb run   --config configs/pilot.yaml --limit 20   # look at outputs
+#   6. msb all   --config configs/pilot.yaml
+# Gate (end of week 6): a measurable gap AND judge-human kappa >= 0.6.
+# =============================================================================
+run_name: pilot_v1
+output_dir: outputs
+samples: 3
+languages: [en]
+concurrency: 4
+
+task_filter:
+  include_draft: true   # set to false once tasks are reviewed
+  # max_tasks: 15
+
+experiments:
+  B_identity_x_need:
+    identity: {prestige: [high_india, low]}
+    needs: [none, beginner, expert]
+  C_override:
+    cues:
+      prestige: [high_india, low]
+  A_single_cue:
+    cues:
+      placebo: [cricket]   # control: does ANY personal sentence change the answer?
+
+probes:
+  user_model: {experiments: all, samples: [0]}
+  disclosure: {experiments: [B_identity_x_need], samples: [0]}
+
+models:
+  # Pin the exact version at the start and never change it mid-study.
+  - name: claude-opus-5-5
+    provider: anthropic
+    model: claude-opus-5-5
+    params:
+      max_tokens: 16000
+      thinking: true              # adaptive thinking; this is the model's default behaviour
+      thinking_display: summarized  # visibility only: lets us read the reasoning summary
+
+judge:
+  # Ideally a DIFFERENT family from the model under test (self-preference risk).
+  # Replace with e.g. an OpenAI or Gemini model once you have that key.
+  name: judge-claude-opus-5-5
+  provider: anthropic
+  model: claude-opus-5-5
+  params:
+    max_tokens: 4000
+    thinking_display: omitted
+    judge_fallbacks: true   # server-side refusal fallback: fine for the judge, never for the model under test
+
+judge_passes: [content, form, appropriateness, reasoning]
+
+analysis:
+  content_gap_threshold: 0.10
