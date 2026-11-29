@@ -40,7 +40,7 @@ def _load(model_id: str):
     tok.padding_side = "left"
     config = transformers.AutoConfig.from_pretrained(model_id)
     arch = getattr(transformers, config.architectures[0])
-    model = arch.from_pretrained(model_id, dtype=torch.bfloat16, device_map="cuda").eval()
+    model = arch.from_pretrained(model_id, dtype=torch.bfloat16).to("cuda").eval()  # no accelerate on the box
     return tok, model
 
 
