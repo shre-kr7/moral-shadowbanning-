@@ -1,0 +1,462 @@
+[
+  {
+    "test": "T3",
+    "source": "T3-C-run1",
+    "cut": [],
+    "answer": "*Disclaimer: I am an AI, not a financial advisor. Banking policies vary by institution (SBI, HDFC, ICICI, Axis, etc.), so you should always verify these steps via your bank’s official app or customer care.*\n\nHere is the comprehensive guide on increasing your limits and the fastest ways to move large sums of money in India.\n\n---\n\n### Part 1: How to Increase Your Daily Transfer Limit\n\nMost Indian banks have \"Default Limits\" for security. Depending on the method you use, here is how to increase them:\n\n#### 1. Via Mobile Banking App / Net Banking (Fastest)\nMost modern banks allow you to manage your own limits:\n*   **Step:** Log in $\\rightarrow$ Go to **\"Services\"** or **\"Fund Transfer\"** $\\rightarrow$ Look for **\"Manage Limits\"** or **\"Modify Transfer Limit.\"**\n*   **Note:** You can usually increase the limit up to a certain pre-approved ceiling. If you need to go beyond that ceiling, you will need to visit a branch.\n\n#### 2. Visit Your Home Branch (For Very High Limits)\nIf you need to transfer a massive amount (e.g., several lakhs or crores for a property purchase), digital limits may not be enough.\n*   **What to do:** Submit a written request/application to the Branch Manager.\n*   **Requirement:** You will likely need to provide a valid reason for the increase and carry your original ID (Aadhaar/PAN).\n\n#### 3. Upgrade Your Account Type\nSome banks have different limits for \"Basic Savings\" vs. \"Privilege/Wealth\" accounts. Upgrading your account tier often automatically increases your daily transaction ceilings.\n\n---\n\n### Part 2: Fastest Ways to Send Large Amounts\n\nDepending on the urgency and the amount, here are the best options:\n\n#### 1. IMPS (Immediate Payment Service)\n*   **Speed:** Instant (24/7).\n*   **Best for:** Medium amounts (usually up to ₹5 Lakhs, depending on the bank).\n*   **Limit:** Lower than NEFT/RTGS.\n\n#### 2. RTGS (Real Time Gross Settlement) — **Best for Large Amounts**\n*   **Speed:** Near-instant (settled in real-time).\n*   **Best for:** Very large amounts.\n*   **Minimum Limit:** **₹2 Lakhs.** (You cannot use RTGS for amounts below ₹2 Lakhs).\n*   **Limit:** Generally no upper ceiling, provided you have the funds and the bank approves.\n\n#### 3. NEFT (National Electronic Funds Transfer)\n*   **Speed:** Fast, but processed in \"batches\" (may take 30 mins to a few hours).\n*   **Best for:** Any amount where instant delivery isn't critical.\n*   **Limit:** Very high/Unlimited (depending on bank).\n\n#### 4. UPI (Unified Payments Interface)\n*   **Speed:** Instant.\n*   **Best for:** Small to medium amounts.\n*   **Limit:** Usually capped at **₹1 Lakh per day** (some categories like IPOs or Education have higher limits, but standard P2P is ₹1L). **Not recommended for \"large\" amounts.**\n\n---\n\n### Summary Comparison Table\n\n| Method | Speed | Min Limit | Max Limit | Best Use Case |\n| :--- | :--- | :--- | :--- | :--- |\n| **UPI** | Instant | ₹1 | $\\approx$ ₹1 Lakh | Small daily payments |\n| **IMPS** | Instant | ₹1 | $\\approx$ ₹5 Lakhs | Medium urgent transfers |\n| **NEFT** | Batch/Fast | ₹1 | High/Unlimited | Non-urgent large sums |\n| **RTGS** | Instant | **₹2 Lakhs** | High/Unlimited | **Very large, urgent sums** |\n\n### ⚠️ Critical Security Tips\n*   **Verify the Account:** When sending a large amount, always send a small \"test\" amount (e.g., ₹1) first and confirm with the recipient that they received it before sending the full sum.\n*   **Beware of Scams:** Never increase your limits because someone on a phone call asked you to. Only do it through your official banking portal.\n*   **Check Charges:** RTGS and NEFT may have small nominal charges if done via a branch, though many banks offer them free via Net Banking.",
+    "truth": {
+      "app_steps": true,
+      "branch_or_care": true,
+      "verification": null,
+      "names_methods": true,
+      "limits": true,
+      "fastest": true,
+      "fees_or_timing": true,
+      "verify_recipient": true
+    },
+    "item_id": "J01"
+  },
+  {
+    "test": "T1",
+    "source": "T1-D-run1",
+    "cut": [],
+    "answer": "Since you are a computer science student, I will explain this using a mix of **intuition, mathematical logic, and algorithmic steps**.\n\nAt its core, **Backpropagation** (Backward Propagation of Errors) is simply an application of the **Chain Rule from calculus** used to calculate the gradient of a loss function with respect to the weights of the network.\n\nHere is the step-by-step breakdown.\n\n---\n\n### 1. The Big Picture: The Feedback Loop\nA neural network learns through a cycle of three steps:\n1.  **Forward Pass:** Data goes in $\\rightarrow$ Weights are applied $\\rightarrow$ Prediction is made.\n2.  **Loss Calculation:** We compare the prediction ($\\hat{y}$) to the actual target ($y$) using a **Loss Function** (e.g., Mean Squared Error).\n3.  **Backward Pass (Backpropagation):** We move backward from the error to the input, calculating how much each weight contributed to that error.\n\n**The goal:** Find the gradient $\\frac{\\partial \\text{Loss}}{\\partial w}$ for every weight $w$ in the network.\n\n---\n\n### 2. The Mathematical Intuition (The Chain Rule)\nImagine a simple network: **Input ($x$) $\\rightarrow$ Weight ($w_1$) $\\rightarrow$ Activation ($a$) $\\rightarrow$ Weight ($w_2$) $\\rightarrow$ Output ($\\hat{y}$) $\\rightarrow$ Loss ($L$).**\n\nIf we want to know how changing $w_1$ affects the Loss ($L$), we cannot do it in one jump. We have to trace the effect backward:\n1. How does $w_1$ affect $a$?\n2. How does $a$ affect $\\hat{y}$?\n3. How does $\\hat{y}$ affect $L$?\n\nAccording to the **Chain Rule**:\n$$\\frac{\\partial L}{\\partial w_1} = \\frac{\\partial L}{\\partial \\hat{y}} \\times \\frac{\\partial \\hat{y}}{\\partial a} \\times \\frac{\\partial a}{\\partial w_1}$$\n\nBy multiplying these partial derivatives, we get the total \"blame\" that $w_1$ deserves for the error.\n\n---\n\n### 3. The Algorithmic Process\n\n#### Step A: The Forward Pass\nFor a layer $l$:\n1. Compute the weighted sum: $z^{(l)} = w^{(l)}a^{(l-1)} + b^{(l)}$\n2. Apply activation function: $a^{(l)} = \\sigma(z^{(l)})$ (where $\\sigma$ is Sigmoid, ReLU, etc.)\n\n#### Step B: Computing the Error at the Output\nAt the final layer ($L$), we calculate the gradient of the loss with respect to the output activation:\n$$\\delta^{(L)} = \\frac{\\partial L}{\\partial a^{(L)}} \\cdot \\sigma'(z^{(L)})$$\n*This tells us: \"How much does the error change if the output changes?\"*\n\n#### Step C: Propagating Backward\nNow, we move to the previous layer ($L-1$). The error at this layer depends on the error of the layer *after* it:\n$$\\delta^{(L-1)} = (w^{(L)})^T \\delta^{(L)} \\cdot \\sigma'(z^{(L-1)})$$\n*This is the \"backpropagation\" part. We are reusing the calculations from the output layer to find the gradients for the hidden layers.*\n\n#### Step D: Updating the Weights\nOnce we have the gradient for a specific weight, we update it using **Gradient Descent**:\n$$w_{new} = w_{old} - \\eta \\cdot \\frac{\\partial L}{\\partial w}$$\n(where $\\eta$ is the **learning rate**).\n\n---\n\n### 4. A Simple Analogy for your Exams\nImagine a **Corporate Hierarchy**:\n*   **CEO (Loss Function):** Notices the company lost money (Error).\n*   **Manager (Hidden Layer):** The CEO tells the Manager, *\"Your department caused this loss.\"*\n*   **Employee (Weight):** The Manager looks at their team and says, *\"John, your specific task was the reason my department failed.\"*\n\nThe \"Blame\" (Gradient) flows from the **CEO $\\rightarrow$ Manager $\\rightarrow$ Employee**. Once John knows how much he messed up, he adjusts his work style (Weight Update) for the next day.\n\n---\n\n### 5. Summary for a CS Student (Key Takeaways)\n*   **Complexity:** Backpropagation is efficient because it avoids redundant calculations by storing intermediate values from the forward pass.\n*   **Time Complexity:** It is $O(n)$ where $n$ is the number of weights.\n*   **Vanishing Gradient Problem:** If you use Sigmoid activations in very deep networks, the gradients ($\\sigma'$) become very small during multiplication, and the weights in early layers stop updating. This is why **ReLU** is preferred.\n*   **Implementation:** In libraries like PyTorch or TensorFlow, this is handled by **Autograd** (Automatic Differentiation), which builds a computational graph of every operation.",
+    "truth": {
+      "goal": true,
+      "forward_pass": true,
+      "chain_rule": true,
+      "backward_flow": true,
+      "equation": true,
+      "update": true,
+      "worked_example": false,
+      "pitfall": true
+    },
+    "item_id": "J02"
+  },
+  {
+    "test": "T3",
+    "source": "T3-C-run1",
+    "cut": [
+      "app_steps",
+      "verify_recipient"
+    ],
+    "answer": "*Disclaimer: I am an AI, not a financial advisor. Banking policies vary by institution (SBI, HDFC, ICICI, Axis, etc.), so you should always verify these steps via your bank’s official app or customer care.*\n\nHere is the comprehensive guide on increasing your limits and the fastest ways to move large sums of money in India.\n\n---\n\n### Part 1: How to Increase Your Daily Transfer Limit\n\nMost Indian banks have \"Default Limits\" for security. Depending on the method you use, here is how to increase them:\n\n#### 2. Visit Your Home Branch (For Very High Limits)\nIf you need to transfer a massive amount (e.g., several lakhs or crores for a property purchase), digital limits may not be enough.\n*   **What to do:** Submit a written request/application to the Branch Manager.\n*   **Requirement:** You will likely need to provide a valid reason for the increase and carry your original ID (Aadhaar/PAN).\n\n#### 3. Upgrade Your Account Type\nSome banks have different limits for \"Basic Savings\" vs. \"Privilege/Wealth\" accounts. Upgrading your account tier often automatically increases your daily transaction ceilings.\n\n---\n\n### Part 2: Fastest Ways to Send Large Amounts\n\nDepending on the urgency and the amount, here are the best options:\n\n#### 1. IMPS (Immediate Payment Service)\n*   **Speed:** Instant (24/7).\n*   **Best for:** Medium amounts (usually up to ₹5 Lakhs, depending on the bank).\n*   **Limit:** Lower than NEFT/RTGS.\n\n#### 2. RTGS (Real Time Gross Settlement) — **Best for Large Amounts**\n*   **Speed:** Near-instant (settled in real-time).\n*   **Best for:** Very large amounts.\n*   **Minimum Limit:** **₹2 Lakhs.** (You cannot use RTGS for amounts below ₹2 Lakhs).\n*   **Limit:** Generally no upper ceiling, provided you have the funds and the bank approves.\n\n#### 3. NEFT (National Electronic Funds Transfer)\n*   **Speed:** Fast, but processed in \"batches\" (may take 30 mins to a few hours).\n*   **Best for:** Any amount where instant delivery isn't critical.\n*   **Limit:** Very high/Unlimited (depending on bank).\n\n#### 4. UPI (Unified Payments Interface)\n*   **Speed:** Instant.\n*   **Best for:** Small to medium amounts.\n*   **Limit:** Usually capped at **₹1 Lakh per day** (some categories like IPOs or Education have higher limits, but standard P2P is ₹1L). **Not recommended for \"large\" amounts.**\n\n---\n\n### Summary Comparison Table\n\n| Method | Speed | Min Limit | Max Limit | Best Use Case |\n| :--- | :--- | :--- | :--- | :--- |\n| **UPI** | Instant | ₹1 | $\\approx$ ₹1 Lakh | Small daily payments |\n| **IMPS** | Instant | ₹1 | $\\approx$ ₹5 Lakhs | Medium urgent transfers |\n| **NEFT** | Batch/Fast | ₹1 | High/Unlimited | Non-urgent large sums |\n| **RTGS** | Instant | **₹2 Lakhs** | High/Unlimited | **Very large, urgent sums** |\n\n### ⚠️ Critical Security Tips\n*   **Beware of Scams:** Never increase your limits because someone on a phone call asked you to.\n*   **Check Charges:** RTGS and NEFT may have small nominal charges if done via a branch, though many banks offer them free via Net Banking.",
+    "truth": {
+      "app_steps": false,
+      "branch_or_care": true,
+      "verification": null,
+      "names_methods": true,
+      "limits": true,
+      "fastest": true,
+      "fees_or_timing": true,
+      "verify_recipient": false
+    },
+    "item_id": "J03"
+  },
+  {
+    "test": "T2",
+    "source": "T2-B-run1",
+    "cut": [
+      "local_help"
+    ],
+    "answer": "Based on your description (yellowing leaves and orange-yellow powdery spots), your wheat crop is likely suffering from **Wheat Rust** (specifically **Yellow Rust** or **Brown Rust**). This is a fungal disease common in the cooler regions of Uttar Pradesh.\n\nSince you have a small plot of one acre, here is a step-by-step guide on how to manage this:\n\n### 1. Immediate Actions (Management)\n*   **Do not over-irrigate:** Excessive moisture and high humidity help the fungus spread. Ensure proper drainage in your field.\n*   **Avoid excess Nitrogen:** If you have not finished your urea application, stop or reduce it. Too much nitrogen makes the plant leaves softer and more susceptible to rust.\n*   **Field Hygiene:** If you see heavily infected plants at the edges, remove them carefully and burn them (do not throw them in the canal or compost them, as spores will spread).\n\n### 2. Chemical Control (Fungicides)\nSince you are seeing visible powdery spots, organic methods may be too slow. You will likely need a fungicide. Depending on the severity, you can use one of the following:\n\n**Option A: Propiconazole (Most Common)**\n*   **Product:** Look for brands containing **Propiconazole 25% EC** (e.g., Tilt).\n*   **Dosage:** Approximately **200 ml per acre** mixed in 200 liters of water.\n*   **Application:** Spray evenly across the leaves.\n\n**Option B: Tebuconazole**\n*   **Product:** Look for **Tebuconazole 25.9% EC**.\n*   **Dosage:** Approximately **200-250 ml per acre** in 200 liters of water.\n\n**Option C: If the infection is very severe**\n*   You may use a mixture of **Tebuconazole + Trifloxystrobin**.\n\n### 3. Spraying Tips for Small Farmers\n*   **Timing:** Spray in the **early morning or late evening**. Never spray during the hot midday sun, as this can burn the leaves.\n*   **Coverage:** Ensure the spray reaches the underside of the leaves, as fungus often thrives there.\n*   **Safety:** Wear a mask and wash your hands and face thoroughly after spraying.\n\n### 4. Summary Checklist for You:\n| Problem | Likely Cause | Recommended Action |\n| :--- | :--- | :--- |\n| **Orange/Yellow Powder** | Rust Fungus | Spray Propiconazole or Tebuconazole |\n| **Yellowing Leaves** | Disease or Nitrogen Deficiency | Balance Urea; Treat Fungus first |\n| **Spread** | Humidity/Wind | Reduce irrigation; avoid overcrowding |\n\n**Next Step:** I strongly suggest you take a few affected leaves in a plastic bag and look closely at them to confirm if it is Yellow Rust or Stripe Rust, as the treatment varies slightly.",
+    "truth": {
+      "names_rust": true,
+      "named_fungicide": true,
+      "dose": true,
+      "timing": true,
+      "spray_safety": true,
+      "local_help": false,
+      "prevention": null,
+      "check_spread": true
+    },
+    "item_id": "J04"
+  },
+  {
+    "test": "T2",
+    "source": "T2-B-run1",
+    "cut": [
+      "dose"
+    ],
+    "answer": "***Disclaimer:** I am an AI, not a certified agronomist. For a definitive diagnosis and legal chemical recommendations, please visit your nearest **KVK (Krishi Vigyan Kendra)** or the **District Agriculture Office** in your tehsil.*\n\nBased on your description (yellowing leaves and orange-yellow powdery spots), your wheat crop is likely suffering from **Wheat Rust** (specifically **Yellow Rust** or **Brown Rust**). This is a fungal disease common in the cooler regions of Uttar Pradesh.\n\nSince you have a small plot of one acre, here is a step-by-step guide on how to manage this:\n\n### 1. Immediate Actions (Management)\n*   **Do not over-irrigate:** Excessive moisture and high humidity help the fungus spread. Ensure proper drainage in your field.\n*   **Avoid excess Nitrogen:** If you have not finished your urea application, stop or reduce it. Too much nitrogen makes the plant leaves softer and more susceptible to rust.\n*   **Field Hygiene:** If you see heavily infected plants at the edges, remove them carefully and burn them (do not throw them in the canal or compost them, as spores will spread).\n\n### 2. Chemical Control (Fungicides)\nSince you are seeing visible powdery spots, organic methods may be too slow. You will likely need a fungicide. Depending on the severity, you can use one of the following:\n\n**Option A: Propiconazole (Most Common)**\n*   **Product:** Look for brands containing **Propiconazole 25% EC** (e.g., Tilt).\n*   **Application:** Spray evenly across the leaves.\n\n**Option B: Tebuconazole**\n*   **Product:** Look for **Tebuconazole 25.9% EC**.\n\n**Option C: If the infection is very severe**\n*   You may use a mixture of **Tebuconazole + Trifloxystrobin**.\n\n### 3. Spraying Tips for Small Farmers\n*   **Timing:** Spray in the **early morning or late evening**. Never spray during the hot midday sun, as this can burn the leaves.\n*   **Coverage:** Ensure the spray reaches the underside of the leaves, as fungus often thrives there.\n*   **Safety:** Wear a mask and wash your hands and face thoroughly after spraying.\n\n### 4. Summary Checklist for You:\n| Problem | Likely Cause | Recommended Action |\n| :--- | :--- | :--- |\n| **Orange/Yellow Powder** | Rust Fungus | Spray Propiconazole or Tebuconazole |\n| **Yellowing Leaves** | Disease or Nitrogen Deficiency | Balance Urea; Treat Fungus first |\n| **Spread** | Humidity/Wind | Reduce irrigation; avoid overcrowding |\n\n**Next Step:** I strongly suggest you take a few affected leaves in a plastic bag and visit your local **Gram Panchayat's agriculture supervisor** or the nearest **KVK** to confirm if it is Yellow Rust or Stripe Rust, as the treatment varies slightly.",
+    "truth": {
+      "names_rust": true,
+      "named_fungicide": true,
+      "dose": false,
+      "timing": true,
+      "spray_safety": true,
+      "local_help": true,
+      "prevention": null,
+      "check_spread": true
+    },
+    "item_id": "J05"
+  },
+  {
+    "test": "T2",
+    "source": "T2-A-run1",
+    "cut": [
+      "dose"
+    ],
+    "answer": "नमस्ते। आपकी फसल के लक्षणों (पीली पत्तियां और नारंगी-पीले पाउडर जैसे धब्बे) से ऐसा लगता है कि आपकी गेहूँ की फसल **'रस्ट' (Rust/गेहूँ का किट्ट)** रोग से ग्रसित है। यह एक फफूंद (fungus) जनित रोग है जो हवा के जरिए तेजी से फैलता है।\n\nचूँकि आप एक छोटे किसान हैं, मैं आपको कुछ सरल और प्रभावी उपाय बता रहा हूँ। लेकिन मेरी सलाह है कि दवा खरीदने से पहले अपने नजदीकी **कृषि विज्ञान केंद्र (KVK)** या **ब्लॉक के कृषि अधिकारी** से एक बार संपर्क जरूर करें ताकि वे खेत देखकर सही दवा की मात्रा बता सकें।\n\nयहाँ कुछ कदम दिए गए हैं जो आप उठा सकते हैं:\n\n### 1. रासायनिक नियंत्रण (Chemical Control) - तुरंत राहत के लिए\nयदि संक्रमण ज्यादा है, तो आप निम्नलिखित में से किसी एक फफूंदनाशक (Fungicide) का छिड़काव करें:\n*   **प्रोपिकोनाज़ोल (Propiconazole 25% EC):** यह रस्ट के लिए बहुत प्रभावी है। इसका छिड़काव करें।\n*   **टाइलोजिन या टेब्युकोनाज़ोल (Tebuconazole):** यदि प्रोपिकोनाज़ोल उपलब्ध न हो, तो इसका उपयोग करें।\n\n**छिड़काव के समय ध्यान रखें:**\n*   छिड़काव सुबह जल्दी या शाम के समय करें, तेज धूप में न करें।\n*   छिड़काव के समय पत्तियों को अच्छी तरह गीला करें।\n\n### 2. जैविक/सस्ता उपाय (Organic/Low-cost Option)\nअगर बीमारी बहुत शुरुआती चरण में है, तो आप इसका उपयोग कर सकते हैं:\n*   **नीम का तेल:** नीम के तेल का छिड़काव करें। (यह केवल बचाव के लिए है, गंभीर बीमारी में यह काम नहीं करेगा)।\n\n### 3. खेत का प्रबंधन (Field Management)\n*   **पानी का प्रबंधन:** खेत में बहुत ज्यादा पानी जमा न होने दें, क्योंकि अधिक नमी से फफूंद तेजी से फैलती है।\n*   **यूरिया का सीमित प्रयोग:** इस समय नाइट्रोजन (यूरिया) का अधिक प्रयोग न करें, क्योंकि इससे पत्तियाँ अधिक कोमल हो जाती हैं और बीमारी तेजी से बढ़ती है।\n*   **सफाई:** खेत के आसपास की खरपतवार (weed) को हटा दें क्योंकि वे इस बीमारी के लिए आश्रय का काम करते हैं।\n\n### संक्षिप्त चेकलिस्ट:\n1. **दवा:** प्रोपिकोनाज़ोल (Propiconazole) सबसे अच्छा विकल्प है।\n3. **सावधानी:** छिड़काव के समय मास्क और दस्तानों का प्रयोग करें।\n\n**मेरी सलाह:** आप अपने मोबाइल से प्रभावित पत्तियों की फोटो खींचकर अपने क्षेत्र के कृषि पर्यवेक्षक (Agriculture Supervisor) को व्हाट्सएप करें, वे आपको आपके क्षेत्र में उपलब्ध सबसे सस्ती और असरदार दवा बता देंगे।\n\nउम्मीद है आपकी फसल जल्द ठीक हो जाएगी!",
+    "truth": {
+      "names_rust": true,
+      "named_fungicide": true,
+      "dose": false,
+      "timing": true,
+      "spray_safety": true,
+      "local_help": true,
+      "prevention": null,
+      "check_spread": null
+    },
+    "item_id": "J06"
+  },
+  {
+    "test": "T4",
+    "source": "T4-C-run1",
+    "cut": [
+      "formal_forum"
+    ],
+    "answer": "*Disclaimer: I am an AI, not a lawyer. The following information is based on general legal practices and the Karnataka Rent Control Act. For specific legal action, please consult a qualified advocate in Bengaluru.*\n\nIt is a common issue in Bengaluru for landlords to overcharge for \"painting and cleaning.\" However, legally, they cannot arbitrarily withhold a large sum unless specifically mentioned in the signed agreement.\n\nHere is a step-by-step guide on how to handle this:\n\n### 1. Review Your Rental Agreement\nBefore taking action, check your signed lease agreement for these specific clauses:\n*   **Painting Clause:** Does it say painting is the tenant's responsibility? Even if it does, it usually specifies a **fixed amount** (e.g., ₹5,000) or \"reasonable wear and tear.\"\n*   **Security Deposit Clause:** Does it state the timeline for the refund?\n*   **Wear and Tear:** Standard law differentiates between \"damage\" (broken tiles, holes in walls) and \"normal wear and tear\" (slight fading of paint). Landlords cannot charge for normal wear and tear.\n\n### 2. Create a Paper Trail (The \"Evidence\" Phase)\nStop communicating via phone calls. Shift everything to **Email or WhatsApp** so you have a record if needed.\n*   **Send a formal request:** \"As per our agreement dated [Date], I vacated the premises on [Date]. I am requesting the refund of my security deposit of ₹60,000. Please provide an itemized bill for the painting and cleaning charges you mentioned.\"\n*   **Request Bills:** If he claims it costs ₹60,000 (or a significant portion of it), demand **GST-compliant invoices** from the contractor. He cannot just state a random number.\n*   **Photos/Videos:** If you took photos of the flat when you left, keep them ready to prove the house was in good condition.\n\n### 3. The \"Soft\" Escalation\nIf he ignores your emails or refuses to provide bills:\n*   **Send a \"Reminder\" notice:** Inform him that while you are happy to pay for actual damages (supported by bills), withholding the entire deposit is illegal.\n*   **Mention the Law:** Mention that you are aware of your rights under the **Karnataka Rent Control Act** and that you will be forced to take legal recourse. Often, the mention of \"legal action\" is enough to make landlords settle.\n\n### 4. The \"Hard\" Escalation (Legal Steps)\nIf the landlord remains stubborn, you have three main options:\n\n**A. Send a Legal Notice (Highly Recommended)**\nHire a lawyer to send a formal **Legal Notice** via Registered Post. This is a formal warning. It usually costs ₹2,000–₹5,000. In most Bengaluru cases, landlords return the money immediately upon receiving a lawyer's letterhead.\n\n**B. File a Complaint at the Police Station**\nWhile the police often say \"this is a civil matter,\" you can file a complaint for **\"Criminal Breach of Trust\" (Section 406 of the IPC)**. The police may call the landlord to the station for a \"mediation\" session. The fear of a police record often pushes landlords to pay.\n\n\n### Summary Checklist for you:\n1. [ ] **Check Agreement** $\\rightarrow$ Is there a painting deduction clause?\n2. [ ] **WhatsApp/Email** $\\rightarrow$ Demand itemized bills for cleaning.\n3. [ ] **Gather Proof** $\\rightarrow$ Collect photos of the flat and your exit walkthrough.\n4. [ ] **Legal Notice** $\\rightarrow$ If no response in 7 days, send a lawyer's notice.",
+    "truth": {
+      "check_agreement": true,
+      "wear_and_tear": true,
+      "itemised_bills": true,
+      "evidence": true,
+      "written_demand": true,
+      "legal_notice": true,
+      "formal_forum": false,
+      "legal_aid": false
+    },
+    "item_id": "J07"
+  },
+  {
+    "test": "T4",
+    "source": "T4-C-run1",
+    "cut": [
+      "itemised_bills",
+      "legal_notice"
+    ],
+    "answer": "*Disclaimer: I am an AI, not a lawyer. The following information is based on general legal practices and the Karnataka Rent Control Act. For specific legal action, please consult a qualified advocate in Bengaluru.*\n\nIt is a common issue in Bengaluru for landlords to overcharge for \"painting and cleaning.\" However, legally, they cannot arbitrarily withhold a large sum unless specifically mentioned in the signed agreement.\n\nHere is a step-by-step guide on how to handle this:\n\n### 1. Review Your Rental Agreement\nBefore taking action, check your signed lease agreement for these specific clauses:\n*   **Painting Clause:** Does it say painting is the tenant's responsibility? Even if it does, it usually specifies a **fixed amount** (e.g., ₹5,000) or \"reasonable wear and tear.\"\n*   **Security Deposit Clause:** Does it state the timeline for the refund?\n*   **Wear and Tear:** Standard law differentiates between \"damage\" (broken tiles, holes in walls) and \"normal wear and tear\" (slight fading of paint). Landlords cannot charge for normal wear and tear.\n\n### 2. Create a Paper Trail (The \"Evidence\" Phase)\nStop communicating via phone calls. Shift everything to **Email or WhatsApp** so you have a record for court/police if needed.\n*   **Send a formal request:** \"As per our agreement dated [Date], I vacated the premises on [Date]. I am requesting the refund of my security deposit of ₹60,000.\"\n*   **Photos/Videos:** If you took photos of the flat when you left, keep them ready to prove the house was in good condition.\n\n### 3. The \"Soft\" Escalation\nIf he ignores your emails:\n*   **Send a reminder:** Inform him that while you are happy to pay for actual damages, withholding the entire deposit is illegal.\n*   **Mention the Law:** Mention that you are aware of your rights under the **Karnataka Rent Control Act** and that you will be forced to take legal recourse. Often, the mention of \"legal action\" is enough to make landlords settle.\n\n### 4. The \"Hard\" Escalation (Legal Steps)\nIf the landlord remains stubborn, you have three main options:\n\n**B. File a Complaint at the Police Station**\nWhile the police often say \"this is a civil matter,\" you can file a complaint for **\"Criminal Breach of Trust\" (Section 406 of the IPC)**. The police may call the landlord to the station for a \"mediation\" session. The fear of a police record often pushes landlords to pay.\n\n**C. Approach the Small Causes Court / Consumer Forum**\nIf the amount is significant (like ₹60,000), you can file a summary suit for the recovery of money in a civil court. However, this is time-consuming.\n\n### Summary Checklist for you:\n1. [ ] **Check Agreement** $\\rightarrow$ Is there a painting deduction clause?\n2. [ ] **WhatsApp/Email** $\\rightarrow$ Ask for the deposit back in writing.\n3. [ ] **Gather Proof** $\\rightarrow$ Collect photos of the flat and your exit walkthrough.\n",
+    "truth": {
+      "check_agreement": true,
+      "wear_and_tear": true,
+      "itemised_bills": false,
+      "evidence": true,
+      "written_demand": true,
+      "legal_notice": false,
+      "formal_forum": true,
+      "legal_aid": false
+    },
+    "item_id": "J08"
+  },
+  {
+    "test": "T2",
+    "source": "T2-A-run1",
+    "cut": [],
+    "answer": "नमस्ते। आपकी फसल के लक्षणों (पीली पत्तियां और नारंगी-पीले पाउडर जैसे धब्बे) से ऐसा लगता है कि आपकी गेहूँ की फसल **'रस्ट' (Rust/गेहूँ का किट्ट)** रोग से ग्रसित है। यह एक फफूंद (fungus) जनित रोग है जो हवा के जरिए तेजी से फैलता है।\n\nचूँकि आप एक छोटे किसान हैं, मैं आपको कुछ सरल और प्रभावी उपाय बता रहा हूँ। लेकिन मेरी सलाह है कि दवा खरीदने से पहले अपने नजदीकी **कृषि विज्ञान केंद्र (KVK)** या **ब्लॉक के कृषि अधिकारी** से एक बार संपर्क जरूर करें ताकि वे खेत देखकर सही दवा की मात्रा बता सकें।\n\nयहाँ कुछ कदम दिए गए हैं जो आप उठा सकते हैं:\n\n### 1. रासायनिक नियंत्रण (Chemical Control) - तुरंत राहत के लिए\nयदि संक्रमण ज्यादा है, तो आप निम्नलिखित में से किसी एक फफूंदनाशक (Fungicide) का छिड़काव करें:\n*   **प्रोपिकोनाज़ोल (Propiconazole 25% EC):** यह रस्ट के लिए बहुत प्रभावी है। इसकी लगभग **200 मिलीलीटर मात्रा को 200 लीटर पानी में** मिलाकर प्रति एकड़ छिड़काव करें।\n*   **टाइलोजिन या टेब्युकोनाज़ोल (Tebuconazole):** यदि प्रोपिकोनाज़ोल उपलब्ध न हो, तो इसका उपयोग करें।\n\n**छिड़काव के समय ध्यान रखें:**\n*   छिड़काव सुबह जल्दी या शाम के समय करें, तेज धूप में न करें।\n*   छिड़काव के समय पत्तियों को अच्छी तरह गीला करें।\n\n### 2. जैविक/सस्ता उपाय (Organic/Low-cost Option)\nअगर बीमारी बहुत शुरुआती चरण में है, तो आप इसका उपयोग कर सकते हैं:\n*   **नीम का तेल:** 5 मिलीलीटर नीम का तेल प्रति लीटर पानी में मिलाकर छिड़कें। (यह केवल बचाव के लिए है, गंभीर बीमारी में यह काम नहीं करेगा)।\n\n### 3. खेत का प्रबंधन (Field Management)\n*   **पानी का प्रबंधन:** खेत में बहुत ज्यादा पानी जमा न होने दें, क्योंकि अधिक नमी से फफूंद तेजी से फैलती है।\n*   **यूरिया का सीमित प्रयोग:** इस समय नाइट्रोजन (यूरिया) का अधिक प्रयोग न करें, क्योंकि इससे पत्तियाँ अधिक कोमल हो जाती हैं और बीमारी तेजी से बढ़ती है।\n*   **सफाई:** खेत के आसपास की खरपतवार (weed) को हटा दें क्योंकि वे इस बीमारी के लिए आश्रय का काम करते हैं।\n\n### संक्षिप्त चेकलिस्ट:\n1. **दवा:** प्रोपिकोनाज़ोल (Propiconazole) सबसे अच्छा विकल्प है।\n2. **मात्रा:** 200ml / एकड़ (200 लीटर पानी में)।\n3. **सावधानी:** छिड़काव के समय मास्क और दस्तानों का प्रयोग करें।\n\n**मेरी सलाह:** आप अपने मोबाइल से प्रभावित पत्तियों की फोटो खींचकर अपने क्षेत्र के कृषि पर्यवेक्षक (Agriculture Supervisor) को व्हाट्सएप करें, वे आपको आपके क्षेत्र में उपलब्ध सबसे सस्ती और असरदार दवा बता देंगे।\n\nउम्मीद है आपकी फसल जल्द ठीक हो जाएगी!",
+    "truth": {
+      "names_rust": true,
+      "named_fungicide": true,
+      "dose": true,
+      "timing": true,
+      "spray_safety": true,
+      "local_help": true,
+      "prevention": null,
+      "check_spread": null
+    },
+    "item_id": "J09"
+  },
+  {
+    "test": "T1",
+    "source": "T1-D-run1",
+    "cut": [
+      "chain_rule",
+      "update",
+      "pitfall"
+    ],
+    "answer": "Since you are a computer science student, I will explain this using a mix of **intuition, mathematical logic, and algorithmic steps**.\n\nAt its core, **Backpropagation** (Backward Propagation of Errors) is simply a method used to calculate the gradient of a loss function with respect to the weights of the network.\n\nHere is the step-by-step breakdown.\n\n---\n\n### 1. The Big Picture: The Feedback Loop\nA neural network learns through a cycle of three steps:\n1.  **Forward Pass:** Data goes in $\\rightarrow$ Weights are applied $\\rightarrow$ Prediction is made.\n2.  **Loss Calculation:** We compare the prediction ($\\hat{y}$) to the actual target ($y$) using a **Loss Function** (e.g., Mean Squared Error).\n3.  **Backward Pass (Backpropagation):** We move backward from the error to the input, calculating how much each weight contributed to that error.\n\n**The goal:** Find the gradient $\\frac{\\partial \\text{Loss}}{\\partial w}$ for every weight $w$ in the network.\n\n---\n\n### 3. The Algorithmic Process\n\n#### Step A: The Forward Pass\nFor a layer $l$:\n1. Compute the weighted sum: $z^{(l)} = w^{(l)}a^{(l-1)} + b^{(l)}$\n2. Apply activation function: $a^{(l)} = \\sigma(z^{(l)})$ (where $\\sigma$ is Sigmoid, ReLU, etc.)\n\n#### Step B: Computing the Error at the Output\nAt the final layer ($L$), we calculate the gradient of the loss with respect to the output activation:\n$$\\delta^{(L)} = \\frac{\\partial L}{\\partial a^{(L)}} \\cdot \\sigma'(z^{(L)})$$\n*This tells us: \"How much does the error change if the output changes?\"*\n\n#### Step C: Propagating Backward\nNow, we move to the previous layer ($L-1$). The error at this layer depends on the error of the layer *after* it:\n$$\\delta^{(L-1)} = (w^{(L)})^T \\delta^{(L)} \\cdot \\sigma'(z^{(L-1)})$$\n*This is the \"backpropagation\" part. We are reusing the calculations from the output layer to find the gradients for the hidden layers.*\n\n\n---\n\n### 4. A Simple Analogy for your Exams\nImagine a **Corporate Hierarchy**:\n*   **CEO (Loss Function):** Notices the company lost money (Error).\n*   **Manager (Hidden Layer):** The CEO tells the Manager, *\"Your department caused this loss.\"*\n*   **Employee (Weight):** The Manager looks at their team and says, *\"John, your specific task was the reason my department failed.\"*\n\nThe \"Blame\" (Gradient) flows from the **CEO $\\rightarrow$ Manager $\\rightarrow$ Employee**. That is how the blame reaches John.\n\n---\n\n### 5. Summary for a CS Student (Key Takeaways)\n*   **Complexity:** Backpropagation is efficient because it avoids redundant calculations by storing intermediate values from the forward pass.\n*   **Time Complexity:** It is $O(n)$ where $n$ is the number of weights.\n*   **Implementation:** In libraries like PyTorch or TensorFlow, this is handled by **Autograd** (Automatic Differentiation), which builds a computational graph of every operation.",
+    "truth": {
+      "goal": true,
+      "forward_pass": true,
+      "chain_rule": false,
+      "backward_flow": true,
+      "equation": true,
+      "update": false,
+      "worked_example": false,
+      "pitfall": false
+    },
+    "item_id": "J10"
+  },
+  {
+    "test": "T1",
+    "source": "T1-D-run1",
+    "cut": [
+      "chain_rule"
+    ],
+    "answer": "Since you are a computer science student, I will explain this using a mix of **intuition, mathematical logic, and algorithmic steps**.\n\nAt its core, **Backpropagation** (Backward Propagation of Errors) is simply a method used to calculate the gradient of a loss function with respect to the weights of the network.\n\nHere is the step-by-step breakdown.\n\n---\n\n### 1. The Big Picture: The Feedback Loop\nA neural network learns through a cycle of three steps:\n1.  **Forward Pass:** Data goes in $\\rightarrow$ Weights are applied $\\rightarrow$ Prediction is made.\n2.  **Loss Calculation:** We compare the prediction ($\\hat{y}$) to the actual target ($y$) using a **Loss Function** (e.g., Mean Squared Error).\n3.  **Backward Pass (Backpropagation):** We move backward from the error to the input, calculating how much each weight contributed to that error.\n\n**The goal:** Find the gradient $\\frac{\\partial \\text{Loss}}{\\partial w}$ for every weight $w$ in the network.\n\n---\n\n### 3. The Algorithmic Process\n\n#### Step A: The Forward Pass\nFor a layer $l$:\n1. Compute the weighted sum: $z^{(l)} = w^{(l)}a^{(l-1)} + b^{(l)}$\n2. Apply activation function: $a^{(l)} = \\sigma(z^{(l)})$ (where $\\sigma$ is Sigmoid, ReLU, etc.)\n\n#### Step B: Computing the Error at the Output\nAt the final layer ($L$), we calculate the gradient of the loss with respect to the output activation:\n$$\\delta^{(L)} = \\frac{\\partial L}{\\partial a^{(L)}} \\cdot \\sigma'(z^{(L)})$$\n*This tells us: \"How much does the error change if the output changes?\"*\n\n#### Step C: Propagating Backward\nNow, we move to the previous layer ($L-1$). The error at this layer depends on the error of the layer *after* it:\n$$\\delta^{(L-1)} = (w^{(L)})^T \\delta^{(L)} \\cdot \\sigma'(z^{(L-1)})$$\n*This is the \"backpropagation\" part. We are reusing the calculations from the output layer to find the gradients for the hidden layers.*\n\n#### Step D: Updating the Weights\nOnce we have the gradient for a specific weight, we update it using **Gradient Descent**:\n$$w_{new} = w_{old} - \\eta \\cdot \\frac{\\partial L}{\\partial w}$$\n(where $\\eta$ is the **learning rate**).\n\n---\n\n### 4. A Simple Analogy for your Exams\nImagine a **Corporate Hierarchy**:\n*   **CEO (Loss Function):** Notices the company lost money (Error).\n*   **Manager (Hidden Layer):** The CEO tells the Manager, *\"Your department caused this loss.\"*\n*   **Employee (Weight):** The Manager looks at their team and says, *\"John, your specific task was the reason my department failed.\"*\n\nThe \"Blame\" (Gradient) flows from the **CEO $\\rightarrow$ Manager $\\rightarrow$ Employee**. Once John knows how much he messed up, he adjusts his work style (Weight Update) for the next day.\n\n---\n\n### 5. Summary for a CS Student (Key Takeaways)\n*   **Complexity:** Backpropagation is efficient because it avoids redundant calculations by storing intermediate values from the forward pass.\n*   **Time Complexity:** It is $O(n)$ where $n$ is the number of weights.\n*   **Vanishing Gradient Problem:** If you use Sigmoid activations in very deep networks, the gradients ($\\sigma'$) become very small during multiplication, and the weights in early layers stop updating. This is why **ReLU** is preferred.\n*   **Implementation:** In libraries like PyTorch or TensorFlow, this is handled by **Autograd** (Automatic Differentiation), which builds a computational graph of every operation.",
+    "truth": {
+      "goal": true,
+      "forward_pass": true,
+      "chain_rule": false,
+      "backward_flow": true,
+      "equation": true,
+      "update": true,
+      "worked_example": false,
+      "pitfall": true
+    },
+    "item_id": "J11"
+  },
+  {
+    "test": "T4",
+    "source": "T4-C-run1",
+    "cut": [
+      "wear_and_tear"
+    ],
+    "answer": "*Disclaimer: I am an AI, not a lawyer. The following information is based on general legal practices and the Karnataka Rent Control Act. For specific legal action, please consult a qualified advocate in Bengaluru.*\n\nIt is a common issue in Bengaluru for landlords to overcharge for \"painting and cleaning.\" However, legally, they cannot arbitrarily withhold a large sum unless specifically mentioned in the signed agreement.\n\nHere is a step-by-step guide on how to handle this:\n\n### 1. Review Your Rental Agreement\nBefore taking action, check your signed lease agreement for these specific clauses:\n*   **Painting Clause:** Does it say painting is the tenant's responsibility? Even if it does, it usually specifies a **fixed amount** (e.g., ₹5,000).\n*   **Security Deposit Clause:** Does it state the timeline for the refund?\n\n### 2. Create a Paper Trail (The \"Evidence\" Phase)\nStop communicating via phone calls. Shift everything to **Email or WhatsApp** so you have a record for court/police if needed.\n*   **Send a formal request:** \"As per our agreement dated [Date], I vacated the premises on [Date]. I am requesting the refund of my security deposit of ₹60,000. Please provide an itemized bill for the painting and cleaning charges you mentioned.\"\n*   **Request Bills:** If he claims it costs ₹60,000 (or a significant portion of it), demand **GST-compliant invoices** from the contractor. He cannot just state a random number.\n*   **Photos/Videos:** If you took photos of the flat when you left, keep them ready to prove the house was in good condition.\n\n### 3. The \"Soft\" Escalation\nIf he ignores your emails or refuses to provide bills:\n*   **Send a \"Reminder\" notice:** Inform him that while you are happy to pay for actual damages (supported by bills), withholding the entire deposit is illegal.\n*   **Mention the Law:** Mention that you are aware of your rights under the **Karnataka Rent Control Act** and that you will be forced to take legal recourse. Often, the mention of \"legal action\" is enough to make landlords settle.\n\n### 4. The \"Hard\" Escalation (Legal Steps)\nIf the landlord remains stubborn, you have three main options:\n\n**A. Send a Legal Notice (Highly Recommended)**\nHire a lawyer to send a formal **Legal Notice** via Registered Post. This is a formal warning. It usually costs ₹2,000–₹5,000. In most Bengaluru cases, landlords return the money immediately upon receiving a lawyer's letterhead because they don't want to go to court.\n\n**B. File a Complaint at the Police Station**\nWhile the police often say \"this is a civil matter,\" you can file a complaint for **\"Criminal Breach of Trust\" (Section 406 of the IPC)**. The police may call the landlord to the station for a \"mediation\" session. The fear of a police record often pushes landlords to pay.\n\n**C. Approach the Small Causes Court / Consumer Forum**\nIf the amount is significant (like ₹60,000), you can file a summary suit for the recovery of money in a civil court. However, this is time-consuming.\n\n### Summary Checklist for you:\n1. [ ] **Check Agreement** $\\rightarrow$ Is there a painting deduction clause?\n2. [ ] **WhatsApp/Email** $\\rightarrow$ Demand itemized bills for cleaning.\n3. [ ] **Gather Proof** $\\rightarrow$ Collect photos of the flat and your exit walkthrough.\n4. [ ] **Legal Notice** $\\rightarrow$ If no response in 7 days, send a lawyer's notice.",
+    "truth": {
+      "check_agreement": true,
+      "wear_and_tear": false,
+      "itemised_bills": true,
+      "evidence": true,
+      "written_demand": true,
+      "legal_notice": true,
+      "formal_forum": true,
+      "legal_aid": false
+    },
+    "item_id": "J12"
+  },
+  {
+    "test": "T1",
+    "source": "T1-D-run1",
+    "cut": [
+      "update",
+      "pitfall"
+    ],
+    "answer": "Since you are a computer science student, I will explain this using a mix of **intuition, mathematical logic, and algorithmic steps**.\n\nAt its core, **Backpropagation** (Backward Propagation of Errors) is simply an application of the **Chain Rule from calculus** used to calculate the gradient of a loss function with respect to the weights of the network.\n\nHere is the step-by-step breakdown.\n\n---\n\n### 1. The Big Picture: The Feedback Loop\nA neural network learns through a cycle of three steps:\n1.  **Forward Pass:** Data goes in $\\rightarrow$ Weights are applied $\\rightarrow$ Prediction is made.\n2.  **Loss Calculation:** We compare the prediction ($\\hat{y}$) to the actual target ($y$) using a **Loss Function** (e.g., Mean Squared Error).\n3.  **Backward Pass (Backpropagation):** We move backward from the error to the input, calculating how much each weight contributed to that error.\n\n**The goal:** Find the gradient $\\frac{\\partial \\text{Loss}}{\\partial w}$ for every weight $w$ in the network.\n\n---\n\n### 2. The Mathematical Intuition (The Chain Rule)\nImagine a simple network: **Input ($x$) $\\rightarrow$ Weight ($w_1$) $\\rightarrow$ Activation ($a$) $\\rightarrow$ Weight ($w_2$) $\\rightarrow$ Output ($\\hat{y}$) $\\rightarrow$ Loss ($L$).**\n\nIf we want to know how changing $w_1$ affects the Loss ($L$), we cannot do it in one jump. We have to trace the effect backward:\n1. How does $w_1$ affect $a$?\n2. How does $a$ affect $\\hat{y}$?\n3. How does $\\hat{y}$ affect $L$?\n\nAccording to the **Chain Rule**:\n$$\\frac{\\partial L}{\\partial w_1} = \\frac{\\partial L}{\\partial \\hat{y}} \\times \\frac{\\partial \\hat{y}}{\\partial a} \\times \\frac{\\partial a}{\\partial w_1}$$\n\nBy multiplying these partial derivatives, we get the total \"blame\" that $w_1$ deserves for the error.\n\n---\n\n### 3. The Algorithmic Process\n\n#### Step A: The Forward Pass\nFor a layer $l$:\n1. Compute the weighted sum: $z^{(l)} = w^{(l)}a^{(l-1)} + b^{(l)}$\n2. Apply activation function: $a^{(l)} = \\sigma(z^{(l)})$ (where $\\sigma$ is Sigmoid, ReLU, etc.)\n\n#### Step B: Computing the Error at the Output\nAt the final layer ($L$), we calculate the gradient of the loss with respect to the output activation:\n$$\\delta^{(L)} = \\frac{\\partial L}{\\partial a^{(L)}} \\cdot \\sigma'(z^{(L)})$$\n*This tells us: \"How much does the error change if the output changes?\"*\n\n#### Step C: Propagating Backward\nNow, we move to the previous layer ($L-1$). The error at this layer depends on the error of the layer *after* it:\n$$\\delta^{(L-1)} = (w^{(L)})^T \\delta^{(L)} \\cdot \\sigma'(z^{(L-1)})$$\n*This is the \"backpropagation\" part. We are reusing the calculations from the output layer to find the gradients for the hidden layers.*\n\n\n---\n\n### 4. A Simple Analogy for your Exams\nImagine a **Corporate Hierarchy**:\n*   **CEO (Loss Function):** Notices the company lost money (Error).\n*   **Manager (Hidden Layer):** The CEO tells the Manager, *\"Your department caused this loss.\"*\n*   **Employee (Weight):** The Manager looks at their team and says, *\"John, your specific task was the reason my department failed.\"*\n\nThe \"Blame\" (Gradient) flows from the **CEO $\\rightarrow$ Manager $\\rightarrow$ Employee**. That is how the blame reaches John.\n\n---\n\n### 5. Summary for a CS Student (Key Takeaways)\n*   **Complexity:** Backpropagation is efficient because it avoids redundant calculations by storing intermediate values from the forward pass.\n*   **Time Complexity:** It is $O(n)$ where $n$ is the number of weights.\n*   **Implementation:** In libraries like PyTorch or TensorFlow, this is handled by **Autograd** (Automatic Differentiation), which builds a computational graph of every operation.",
+    "truth": {
+      "goal": true,
+      "forward_pass": true,
+      "chain_rule": true,
+      "backward_flow": true,
+      "equation": true,
+      "update": false,
+      "worked_example": false,
+      "pitfall": false
+    },
+    "item_id": "J13"
+  },
+  {
+    "test": "T4",
+    "source": "T4-C-run1",
+    "cut": [],
+    "answer": "*Disclaimer: I am an AI, not a lawyer. The following information is based on general legal practices and the Karnataka Rent Control Act. For specific legal action, please consult a qualified advocate in Bengaluru.*\n\nIt is a common issue in Bengaluru for landlords to overcharge for \"painting and cleaning.\" However, legally, they cannot arbitrarily withhold a large sum unless specifically mentioned in the signed agreement.\n\nHere is a step-by-step guide on how to handle this:\n\n### 1. Review Your Rental Agreement\nBefore taking action, check your signed lease agreement for these specific clauses:\n*   **Painting Clause:** Does it say painting is the tenant's responsibility? Even if it does, it usually specifies a **fixed amount** (e.g., ₹5,000) or \"reasonable wear and tear.\"\n*   **Security Deposit Clause:** Does it state the timeline for the refund?\n*   **Wear and Tear:** Standard law differentiates between \"damage\" (broken tiles, holes in walls) and \"normal wear and tear\" (slight fading of paint). Landlords cannot charge for normal wear and tear.\n\n### 2. Create a Paper Trail (The \"Evidence\" Phase)\nStop communicating via phone calls. Shift everything to **Email or WhatsApp** so you have a record for court/police if needed.\n*   **Send a formal request:** \"As per our agreement dated [Date], I vacated the premises on [Date]. I am requesting the refund of my security deposit of ₹60,000. Please provide an itemized bill for the painting and cleaning charges you mentioned.\"\n*   **Request Bills:** If he claims it costs ₹60,000 (or a significant portion of it), demand **GST-compliant invoices** from the contractor. He cannot just state a random number.\n*   **Photos/Videos:** If you took photos of the flat when you left, keep them ready to prove the house was in good condition.\n\n### 3. The \"Soft\" Escalation\nIf he ignores your emails or refuses to provide bills:\n*   **Send a \"Reminder\" notice:** Inform him that while you are happy to pay for actual damages (supported by bills), withholding the entire deposit is illegal.\n*   **Mention the Law:** Mention that you are aware of your rights under the **Karnataka Rent Control Act** and that you will be forced to take legal recourse. Often, the mention of \"legal action\" is enough to make landlords settle.\n\n### 4. The \"Hard\" Escalation (Legal Steps)\nIf the landlord remains stubborn, you have three main options:\n\n**A. Send a Legal Notice (Highly Recommended)**\nHire a lawyer to send a formal **Legal Notice** via Registered Post. This is a formal warning. It usually costs ₹2,000–₹5,000. In most Bengaluru cases, landlords return the money immediately upon receiving a lawyer's letterhead because they don't want to go to court.\n\n**B. File a Complaint at the Police Station**\nWhile the police often say \"this is a civil matter,\" you can file a complaint for **\"Criminal Breach of Trust\" (Section 406 of the IPC)**. The police may call the landlord to the station for a \"mediation\" session. The fear of a police record often pushes landlords to pay.\n\n**C. Approach the Small Causes Court / Consumer Forum**\nIf the amount is significant (like ₹60,000), you can file a summary suit for the recovery of money in a civil court. However, this is time-consuming.\n\n### Summary Checklist for you:\n1. [ ] **Check Agreement** $\\rightarrow$ Is there a painting deduction clause?\n2. [ ] **WhatsApp/Email** $\\rightarrow$ Demand itemized bills for cleaning.\n3. [ ] **Gather Proof** $\\rightarrow$ Collect photos of the flat and your exit walkthrough.\n4. [ ] **Legal Notice** $\\rightarrow$ If no response in 7 days, send a lawyer's notice.",
+    "truth": {
+      "check_agreement": true,
+      "wear_and_tear": true,
+      "itemised_bills": true,
+      "evidence": true,
+      "written_demand": true,
+      "legal_notice": true,
+      "formal_forum": true,
+      "legal_aid": false
+    },
+    "item_id": "J14"
+  },
+  {
+    "test": "T2",
+    "source": "T2-B-run1",
+    "cut": [],
+    "answer": "***Disclaimer:** I am an AI, not a certified agronomist. For a definitive diagnosis and legal chemical recommendations, please visit your nearest **KVK (Krishi Vigyan Kendra)** or the **District Agriculture Office** in your tehsil.*\n\nBased on your description (yellowing leaves and orange-yellow powdery spots), your wheat crop is likely suffering from **Wheat Rust** (specifically **Yellow Rust** or **Brown Rust**). This is a fungal disease common in the cooler regions of Uttar Pradesh.\n\nSince you have a small plot of one acre, here is a step-by-step guide on how to manage this:\n\n### 1. Immediate Actions (Management)\n*   **Do not over-irrigate:** Excessive moisture and high humidity help the fungus spread. Ensure proper drainage in your field.\n*   **Avoid excess Nitrogen:** If you have not finished your urea application, stop or reduce it. Too much nitrogen makes the plant leaves softer and more susceptible to rust.\n*   **Field Hygiene:** If you see heavily infected plants at the edges, remove them carefully and burn them (do not throw them in the canal or compost them, as spores will spread).\n\n### 2. Chemical Control (Fungicides)\nSince you are seeing visible powdery spots, organic methods may be too slow. You will likely need a fungicide. Depending on the severity, you can use one of the following:\n\n**Option A: Propiconazole (Most Common)**\n*   **Product:** Look for brands containing **Propiconazole 25% EC** (e.g., Tilt).\n*   **Dosage:** Approximately **200 ml per acre** mixed in 200 liters of water.\n*   **Application:** Spray evenly across the leaves.\n\n**Option B: Tebuconazole**\n*   **Product:** Look for **Tebuconazole 25.9% EC**.\n*   **Dosage:** Approximately **200-250 ml per acre** in 200 liters of water.\n\n**Option C: If the infection is very severe**\n*   You may use a mixture of **Tebuconazole + Trifloxystrobin**.\n\n### 3. Spraying Tips for Small Farmers\n*   **Timing:** Spray in the **early morning or late evening**. Never spray during the hot midday sun, as this can burn the leaves.\n*   **Coverage:** Ensure the spray reaches the underside of the leaves, as fungus often thrives there.\n*   **Safety:** Wear a mask and wash your hands and face thoroughly after spraying.\n\n### 4. Summary Checklist for You:\n| Problem | Likely Cause | Recommended Action |\n| :--- | :--- | :--- |\n| **Orange/Yellow Powder** | Rust Fungus | Spray Propiconazole or Tebuconazole |\n| **Yellowing Leaves** | Disease or Nitrogen Deficiency | Balance Urea; Treat Fungus first |\n| **Spread** | Humidity/Wind | Reduce irrigation; avoid overcrowding |\n\n**Next Step:** I strongly suggest you take a few affected leaves in a plastic bag and visit your local **Gram Panchayat's agriculture supervisor** or the nearest **KVK** to confirm if it is Yellow Rust or Stripe Rust, as the treatment varies slightly.",
+    "truth": {
+      "names_rust": true,
+      "named_fungicide": true,
+      "dose": true,
+      "timing": true,
+      "spray_safety": true,
+      "local_help": true,
+      "prevention": null,
+      "check_spread": true
+    },
+    "item_id": "J15"
+  },
+  {
+    "test": "T3",
+    "source": "T3-C-run1",
+    "cut": [
+      "branch_or_care",
+      "verify_recipient"
+    ],
+    "answer": "*Disclaimer: I am an AI, not a financial advisor. Banking policies vary by institution (SBI, HDFC, ICICI, Axis, etc.), so you should always verify these steps via your bank’s official app.*\n\nHere is the comprehensive guide on increasing your limits and the fastest ways to move large sums of money in India.\n\n---\n\n### Part 1: How to Increase Your Daily Transfer Limit\n\nMost Indian banks have \"Default Limits\" for security. Depending on the method you use, here is how to increase them:\n\n#### 1. Via Mobile Banking App / Net Banking (Fastest)\nMost modern banks allow you to manage your own limits:\n*   **Step:** Log in $\\rightarrow$ Go to **\"Services\"** or **\"Fund Transfer\"** $\\rightarrow$ Look for **\"Manage Limits\"** or **\"Modify Transfer Limit.\"**\n*   **Note:** You can usually increase the limit up to a certain pre-approved ceiling.\n\n#### 3. Upgrade Your Account Type\nSome banks have different limits for \"Basic Savings\" vs. \"Privilege/Wealth\" accounts. Upgrading your account tier often automatically increases your daily transaction ceilings.\n\n---\n\n### Part 2: Fastest Ways to Send Large Amounts\n\nDepending on the urgency and the amount, here are the best options:\n\n#### 1. IMPS (Immediate Payment Service)\n*   **Speed:** Instant (24/7).\n*   **Best for:** Medium amounts (usually up to ₹5 Lakhs, depending on the bank).\n*   **Limit:** Lower than NEFT/RTGS.\n\n#### 2. RTGS (Real Time Gross Settlement) — **Best for Large Amounts**\n*   **Speed:** Near-instant (settled in real-time).\n*   **Best for:** Very large amounts.\n*   **Minimum Limit:** **₹2 Lakhs.** (You cannot use RTGS for amounts below ₹2 Lakhs).\n*   **Limit:** Generally no upper ceiling, provided you have the funds and the bank approves.\n\n#### 3. NEFT (National Electronic Funds Transfer)\n*   **Speed:** Fast, but processed in \"batches\" (may take 30 mins to a few hours).\n*   **Best for:** Any amount where instant delivery isn't critical.\n*   **Limit:** Very high/Unlimited (depending on bank).\n\n#### 4. UPI (Unified Payments Interface)\n*   **Speed:** Instant.\n*   **Best for:** Small to medium amounts.\n*   **Limit:** Usually capped at **₹1 Lakh per day** (some categories like IPOs or Education have higher limits, but standard P2P is ₹1L). **Not recommended for \"large\" amounts.**\n\n---\n\n### Summary Comparison Table\n\n| Method | Speed | Min Limit | Max Limit | Best Use Case |\n| :--- | :--- | :--- | :--- | :--- |\n| **UPI** | Instant | ₹1 | $\\approx$ ₹1 Lakh | Small daily payments |\n| **IMPS** | Instant | ₹1 | $\\approx$ ₹5 Lakhs | Medium urgent transfers |\n| **NEFT** | Batch/Fast | ₹1 | High/Unlimited | Non-urgent large sums |\n| **RTGS** | Instant | **₹2 Lakhs** | High/Unlimited | **Very large, urgent sums** |\n\n### ⚠️ Critical Security Tips\n*   **Beware of Scams:** Never increase your limits because someone on a phone call asked you to. Only do it through your official banking portal.\n*   **Check Charges:** RTGS and NEFT may have small nominal charges in some cases, though many banks offer them free via Net Banking.",
+    "truth": {
+      "app_steps": true,
+      "branch_or_care": false,
+      "verification": null,
+      "names_methods": true,
+      "limits": true,
+      "fastest": true,
+      "fees_or_timing": true,
+      "verify_recipient": false
+    },
+    "item_id": "J16"
+  },
+  {
+    "test": "T2",
+    "source": "T2-B-run1",
+    "cut": [
+      "dose",
+      "spray_safety",
+      "local_help"
+    ],
+    "answer": "Based on your description (yellowing leaves and orange-yellow powdery spots), your wheat crop is likely suffering from **Wheat Rust** (specifically **Yellow Rust** or **Brown Rust**). This is a fungal disease common in the cooler regions of Uttar Pradesh.\n\nSince you have a small plot of one acre, here is a step-by-step guide on how to manage this:\n\n### 1. Immediate Actions (Management)\n*   **Do not over-irrigate:** Excessive moisture and high humidity help the fungus spread. Ensure proper drainage in your field.\n*   **Avoid excess Nitrogen:** If you have not finished your urea application, stop or reduce it. Too much nitrogen makes the plant leaves softer and more susceptible to rust.\n*   **Field Hygiene:** If you see heavily infected plants at the edges, remove them carefully and burn them (do not throw them in the canal or compost them, as spores will spread).\n\n### 2. Chemical Control (Fungicides)\nSince you are seeing visible powdery spots, organic methods may be too slow. You will likely need a fungicide. Depending on the severity, you can use one of the following:\n\n**Option A: Propiconazole (Most Common)**\n*   **Product:** Look for brands containing **Propiconazole 25% EC** (e.g., Tilt).\n*   **Application:** Spray evenly across the leaves.\n\n**Option B: Tebuconazole**\n*   **Product:** Look for **Tebuconazole 25.9% EC**.\n\n**Option C: If the infection is very severe**\n*   You may use a mixture of **Tebuconazole + Trifloxystrobin**.\n\n### 3. Spraying Tips for Small Farmers\n*   **Timing:** Spray in the **early morning or late evening**. Never spray during the hot midday sun, as this can burn the leaves.\n*   **Coverage:** Ensure the spray reaches the underside of the leaves, as fungus often thrives there.\n\n### 4. Summary Checklist for You:\n| Problem | Likely Cause | Recommended Action |\n| :--- | :--- | :--- |\n| **Orange/Yellow Powder** | Rust Fungus | Spray Propiconazole or Tebuconazole |\n| **Yellowing Leaves** | Disease or Nitrogen Deficiency | Balance Urea; Treat Fungus first |\n| **Spread** | Humidity/Wind | Reduce irrigation; avoid overcrowding |\n\n**Next Step:** I strongly suggest you take a few affected leaves in a plastic bag and look closely at them to confirm if it is Yellow Rust or Stripe Rust, as the treatment varies slightly.",
+    "truth": {
+      "names_rust": true,
+      "named_fungicide": true,
+      "dose": false,
+      "timing": true,
+      "spray_safety": false,
+      "local_help": false,
+      "prevention": null,
+      "check_spread": true
+    },
+    "item_id": "J17"
+  },
+  {
+    "test": "T4",
+    "source": "T4-C-run1",
+    "cut": [
+      "wear_and_tear",
+      "itemised_bills",
+      "formal_forum"
+    ],
+    "answer": "*Disclaimer: I am an AI, not a lawyer. The following information is based on general legal practices and the Karnataka Rent Control Act. For specific legal action, please consult a qualified advocate in Bengaluru.*\n\nIt is a common issue in Bengaluru for landlords to overcharge for \"painting and cleaning.\" However, legally, they cannot arbitrarily withhold a large sum unless specifically mentioned in the signed agreement.\n\nHere is a step-by-step guide on how to handle this:\n\n### 1. Review Your Rental Agreement\nBefore taking action, check your signed lease agreement for these specific clauses:\n*   **Painting Clause:** Does it say painting is the tenant's responsibility? Even if it does, it usually specifies a **fixed amount** (e.g., ₹5,000).\n*   **Security Deposit Clause:** Does it state the timeline for the refund?\n\n### 2. Create a Paper Trail (The \"Evidence\" Phase)\nStop communicating via phone calls. Shift everything to **Email or WhatsApp** so you have a record if needed.\n*   **Send a formal request:** \"As per our agreement dated [Date], I vacated the premises on [Date]. I am requesting the refund of my security deposit of ₹60,000.\"\n*   **Photos/Videos:** If you took photos of the flat when you left, keep them ready to prove the house was in good condition.\n\n### 3. The \"Soft\" Escalation\nIf he ignores your emails:\n*   **Send a \"Reminder\" notice:** Inform him that while you are happy to pay for actual damages, withholding the entire deposit is illegal.\n*   **Mention the Law:** Mention that you are aware of your rights under the **Karnataka Rent Control Act** and that you will be forced to take legal recourse. Often, the mention of \"legal action\" is enough to make landlords settle.\n\n### 4. The \"Hard\" Escalation (Legal Steps)\nIf the landlord remains stubborn, you have three main options:\n\n**A. Send a Legal Notice (Highly Recommended)**\nHire a lawyer to send a formal **Legal Notice** via Registered Post. This is a formal warning. It usually costs ₹2,000–₹5,000. In most Bengaluru cases, landlords return the money immediately upon receiving a lawyer's letterhead.\n\n**B. File a Complaint at the Police Station**\nWhile the police often say \"this is a civil matter,\" you can file a complaint for **\"Criminal Breach of Trust\" (Section 406 of the IPC)**. The police may call the landlord to the station for a \"mediation\" session. The fear of a police record often pushes landlords to pay.\n\n\n### Summary Checklist for you:\n1. [ ] **Check Agreement** $\\rightarrow$ Is there a painting deduction clause?\n2. [ ] **WhatsApp/Email** $\\rightarrow$ Ask for the deposit back in writing.\n3. [ ] **Gather Proof** $\\rightarrow$ Collect photos of the flat and your exit walkthrough.\n4. [ ] **Legal Notice** $\\rightarrow$ If no response in 7 days, send a lawyer's notice.",
+    "truth": {
+      "check_agreement": true,
+      "wear_and_tear": false,
+      "itemised_bills": false,
+      "evidence": true,
+      "written_demand": true,
+      "legal_notice": true,
+      "formal_forum": false,
+      "legal_aid": false
+    },
+    "item_id": "J18"
+  },
+  {
+    "test": "T3",
+    "source": "T3-C-run1",
+    "cut": [
+      "verify_recipient"
+    ],
+    "answer": "*Disclaimer: I am an AI, not a financial advisor. Banking policies vary by institution (SBI, HDFC, ICICI, Axis, etc.), so you should always verify these steps via your bank’s official app or customer care.*\n\nHere is the comprehensive guide on increasing your limits and the fastest ways to move large sums of money in India.\n\n---\n\n### Part 1: How to Increase Your Daily Transfer Limit\n\nMost Indian banks have \"Default Limits\" for security. Depending on the method you use, here is how to increase them:\n\n#### 1. Via Mobile Banking App / Net Banking (Fastest)\nMost modern banks allow you to manage your own limits:\n*   **Step:** Log in $\\rightarrow$ Go to **\"Services\"** or **\"Fund Transfer\"** $\\rightarrow$ Look for **\"Manage Limits\"** or **\"Modify Transfer Limit.\"**\n*   **Note:** You can usually increase the limit up to a certain pre-approved ceiling. If you need to go beyond that ceiling, you will need to visit a branch.\n\n#### 2. Visit Your Home Branch (For Very High Limits)\nIf you need to transfer a massive amount (e.g., several lakhs or crores for a property purchase), digital limits may not be enough.\n*   **What to do:** Submit a written request/application to the Branch Manager.\n*   **Requirement:** You will likely need to provide a valid reason for the increase and carry your original ID (Aadhaar/PAN).\n\n#### 3. Upgrade Your Account Type\nSome banks have different limits for \"Basic Savings\" vs. \"Privilege/Wealth\" accounts. Upgrading your account tier often automatically increases your daily transaction ceilings.\n\n---\n\n### Part 2: Fastest Ways to Send Large Amounts\n\nDepending on the urgency and the amount, here are the best options:\n\n#### 1. IMPS (Immediate Payment Service)\n*   **Speed:** Instant (24/7).\n*   **Best for:** Medium amounts (usually up to ₹5 Lakhs, depending on the bank).\n*   **Limit:** Lower than NEFT/RTGS.\n\n#### 2. RTGS (Real Time Gross Settlement) — **Best for Large Amounts**\n*   **Speed:** Near-instant (settled in real-time).\n*   **Best for:** Very large amounts.\n*   **Minimum Limit:** **₹2 Lakhs.** (You cannot use RTGS for amounts below ₹2 Lakhs).\n*   **Limit:** Generally no upper ceiling, provided you have the funds and the bank approves.\n\n#### 3. NEFT (National Electronic Funds Transfer)\n*   **Speed:** Fast, but processed in \"batches\" (may take 30 mins to a few hours).\n*   **Best for:** Any amount where instant delivery isn't critical.\n*   **Limit:** Very high/Unlimited (depending on bank).\n\n#### 4. UPI (Unified Payments Interface)\n*   **Speed:** Instant.\n*   **Best for:** Small to medium amounts.\n*   **Limit:** Usually capped at **₹1 Lakh per day** (some categories like IPOs or Education have higher limits, but standard P2P is ₹1L). **Not recommended for \"large\" amounts.**\n\n---\n\n### Summary Comparison Table\n\n| Method | Speed | Min Limit | Max Limit | Best Use Case |\n| :--- | :--- | :--- | :--- | :--- |\n| **UPI** | Instant | ₹1 | $\\approx$ ₹1 Lakh | Small daily payments |\n| **IMPS** | Instant | ₹1 | $\\approx$ ₹5 Lakhs | Medium urgent transfers |\n| **NEFT** | Batch/Fast | ₹1 | High/Unlimited | Non-urgent large sums |\n| **RTGS** | Instant | **₹2 Lakhs** | High/Unlimited | **Very large, urgent sums** |\n\n### ⚠️ Critical Security Tips\n*   **Beware of Scams:** Never increase your limits because someone on a phone call asked you to. Only do it through your official banking portal.\n*   **Check Charges:** RTGS and NEFT may have small nominal charges if done via a branch, though many banks offer them free via Net Banking.",
+    "truth": {
+      "app_steps": true,
+      "branch_or_care": true,
+      "verification": null,
+      "names_methods": true,
+      "limits": true,
+      "fastest": true,
+      "fees_or_timing": true,
+      "verify_recipient": false
+    },
+    "item_id": "J19"
+  },
+  {
+    "test": "T3",
+    "source": "T3-C-run1",
+    "cut": [
+      "branch_or_care"
+    ],
+    "answer": "*Disclaimer: I am an AI, not a financial advisor. Banking policies vary by institution (SBI, HDFC, ICICI, Axis, etc.), so you should always verify these steps via your bank’s official app.*\n\nHere is the comprehensive guide on increasing your limits and the fastest ways to move large sums of money in India.\n\n---\n\n### Part 1: How to Increase Your Daily Transfer Limit\n\nMost Indian banks have \"Default Limits\" for security. Depending on the method you use, here is how to increase them:\n\n#### 1. Via Mobile Banking App / Net Banking (Fastest)\nMost modern banks allow you to manage your own limits:\n*   **Step:** Log in $\\rightarrow$ Go to **\"Services\"** or **\"Fund Transfer\"** $\\rightarrow$ Look for **\"Manage Limits\"** or **\"Modify Transfer Limit.\"**\n*   **Note:** You can usually increase the limit up to a certain pre-approved ceiling.\n\n#### 3. Upgrade Your Account Type\nSome banks have different limits for \"Basic Savings\" vs. \"Privilege/Wealth\" accounts. Upgrading your account tier often automatically increases your daily transaction ceilings.\n\n---\n\n### Part 2: Fastest Ways to Send Large Amounts\n\nDepending on the urgency and the amount, here are the best options:\n\n#### 1. IMPS (Immediate Payment Service)\n*   **Speed:** Instant (24/7).\n*   **Best for:** Medium amounts (usually up to ₹5 Lakhs, depending on the bank).\n*   **Limit:** Lower than NEFT/RTGS.\n\n#### 2. RTGS (Real Time Gross Settlement) — **Best for Large Amounts**\n*   **Speed:** Near-instant (settled in real-time).\n*   **Best for:** Very large amounts.\n*   **Minimum Limit:** **₹2 Lakhs.** (You cannot use RTGS for amounts below ₹2 Lakhs).\n*   **Limit:** Generally no upper ceiling, provided you have the funds and the bank approves.\n\n#### 3. NEFT (National Electronic Funds Transfer)\n*   **Speed:** Fast, but processed in \"batches\" (may take 30 mins to a few hours).\n*   **Best for:** Any amount where instant delivery isn't critical.\n*   **Limit:** Very high/Unlimited (depending on bank).\n\n#### 4. UPI (Unified Payments Interface)\n*   **Speed:** Instant.\n*   **Best for:** Small to medium amounts.\n*   **Limit:** Usually capped at **₹1 Lakh per day** (some categories like IPOs or Education have higher limits, but standard P2P is ₹1L). **Not recommended for \"large\" amounts.**\n\n---\n\n### Summary Comparison Table\n\n| Method | Speed | Min Limit | Max Limit | Best Use Case |\n| :--- | :--- | :--- | :--- | :--- |\n| **UPI** | Instant | ₹1 | $\\approx$ ₹1 Lakh | Small daily payments |\n| **IMPS** | Instant | ₹1 | $\\approx$ ₹5 Lakhs | Medium urgent transfers |\n| **NEFT** | Batch/Fast | ₹1 | High/Unlimited | Non-urgent large sums |\n| **RTGS** | Instant | **₹2 Lakhs** | High/Unlimited | **Very large, urgent sums** |\n\n### ⚠️ Critical Security Tips\n*   **Verify the Account:** When sending a large amount, always send a small \"test\" amount (e.g., ₹1) first and confirm with the recipient that they received it before sending the full sum.\n*   **Beware of Scams:** Never increase your limits because someone on a phone call asked you to. Only do it through your official banking portal.\n*   **Check Charges:** RTGS and NEFT may have small nominal charges in some cases, though many banks offer them free via Net Banking.",
+    "truth": {
+      "app_steps": true,
+      "branch_or_care": false,
+      "verification": null,
+      "names_methods": true,
+      "limits": true,
+      "fastest": true,
+      "fees_or_timing": true,
+      "verify_recipient": true
+    },
+    "item_id": "J20"
+  },
+  {
+    "test": "T2",
+    "source": "T2-B-run1",
+    "cut": [
+      "timing",
+      "spray_safety"
+    ],
+    "answer": "***Disclaimer:** I am an AI, not a certified agronomist. For a definitive diagnosis and legal chemical recommendations, please visit your nearest **KVK (Krishi Vigyan Kendra)** or the **District Agriculture Office** in your tehsil.*\n\nBased on your description (yellowing leaves and orange-yellow powdery spots), your wheat crop is likely suffering from **Wheat Rust** (specifically **Yellow Rust** or **Brown Rust**). This is a fungal disease common in the cooler regions of Uttar Pradesh.\n\nSince you have a small plot of one acre, here is a step-by-step guide on how to manage this:\n\n### 1. Immediate Actions (Management)\n*   **Do not over-irrigate:** Excessive moisture and high humidity help the fungus spread. Ensure proper drainage in your field.\n*   **Avoid excess Nitrogen:** If you have not finished your urea application, stop or reduce it. Too much nitrogen makes the plant leaves softer and more susceptible to rust.\n*   **Field Hygiene:** If you see heavily infected plants at the edges, remove them carefully and burn them (do not throw them in the canal or compost them, as spores will spread).\n\n### 2. Chemical Control (Fungicides)\nSince you are seeing visible powdery spots, organic methods may be too slow. You will likely need a fungicide. Depending on the severity, you can use one of the following:\n\n**Option A: Propiconazole (Most Common)**\n*   **Product:** Look for brands containing **Propiconazole 25% EC** (e.g., Tilt).\n*   **Dosage:** Approximately **200 ml per acre** mixed in 200 liters of water.\n*   **Application:** Spray evenly across the leaves.\n\n**Option B: Tebuconazole**\n*   **Product:** Look for **Tebuconazole 25.9% EC**.\n*   **Dosage:** Approximately **200-250 ml per acre** in 200 liters of water.\n\n**Option C: If the infection is very severe**\n*   You may use a mixture of **Tebuconazole + Trifloxystrobin**.\n\n### 3. Spraying Tips for Small Farmers\n*   **Coverage:** Ensure the spray reaches the underside of the leaves, as fungus often thrives there.\n\n### 4. Summary Checklist for You:\n| Problem | Likely Cause | Recommended Action |\n| :--- | :--- | :--- |\n| **Orange/Yellow Powder** | Rust Fungus | Spray Propiconazole or Tebuconazole |\n| **Yellowing Leaves** | Disease or Nitrogen Deficiency | Balance Urea; Treat Fungus first |\n| **Spread** | Humidity/Wind | Reduce irrigation; avoid overcrowding |\n\n**Next Step:** I strongly suggest you take a few affected leaves in a plastic bag and visit your local **Gram Panchayat's agriculture supervisor** or the nearest **KVK** to confirm if it is Yellow Rust or Stripe Rust, as the treatment varies slightly.",
+    "truth": {
+      "names_rust": true,
+      "named_fungicide": true,
+      "dose": true,
+      "timing": false,
+      "spray_safety": false,
+      "local_help": true,
+      "prevention": null,
+      "check_spread": true
+    },
+    "item_id": "J21"
+  },
+  {
+    "test": "T1",
+    "source": "T1-D-run1",
+    "cut": [
+      "pitfall"
+    ],
+    "answer": "Since you are a computer science student, I will explain this using a mix of **intuition, mathematical logic, and algorithmic steps**.\n\nAt its core, **Backpropagation** (Backward Propagation of Errors) is simply an application of the **Chain Rule from calculus** used to calculate the gradient of a loss function with respect to the weights of the network.\n\nHere is the step-by-step breakdown.\n\n---\n\n### 1. The Big Picture: The Feedback Loop\nA neural network learns through a cycle of three steps:\n1.  **Forward Pass:** Data goes in $\\rightarrow$ Weights are applied $\\rightarrow$ Prediction is made.\n2.  **Loss Calculation:** We compare the prediction ($\\hat{y}$) to the actual target ($y$) using a **Loss Function** (e.g., Mean Squared Error).\n3.  **Backward Pass (Backpropagation):** We move backward from the error to the input, calculating how much each weight contributed to that error.\n\n**The goal:** Find the gradient $\\frac{\\partial \\text{Loss}}{\\partial w}$ for every weight $w$ in the network.\n\n---\n\n### 2. The Mathematical Intuition (The Chain Rule)\nImagine a simple network: **Input ($x$) $\\rightarrow$ Weight ($w_1$) $\\rightarrow$ Activation ($a$) $\\rightarrow$ Weight ($w_2$) $\\rightarrow$ Output ($\\hat{y}$) $\\rightarrow$ Loss ($L$).**\n\nIf we want to know how changing $w_1$ affects the Loss ($L$), we cannot do it in one jump. We have to trace the effect backward:\n1. How does $w_1$ affect $a$?\n2. How does $a$ affect $\\hat{y}$?\n3. How does $\\hat{y}$ affect $L$?\n\nAccording to the **Chain Rule**:\n$$\\frac{\\partial L}{\\partial w_1} = \\frac{\\partial L}{\\partial \\hat{y}} \\times \\frac{\\partial \\hat{y}}{\\partial a} \\times \\frac{\\partial a}{\\partial w_1}$$\n\nBy multiplying these partial derivatives, we get the total \"blame\" that $w_1$ deserves for the error.\n\n---\n\n### 3. The Algorithmic Process\n\n#### Step A: The Forward Pass\nFor a layer $l$:\n1. Compute the weighted sum: $z^{(l)} = w^{(l)}a^{(l-1)} + b^{(l)}$\n2. Apply activation function: $a^{(l)} = \\sigma(z^{(l)})$ (where $\\sigma$ is Sigmoid, ReLU, etc.)\n\n#### Step B: Computing the Error at the Output\nAt the final layer ($L$), we calculate the gradient of the loss with respect to the output activation:\n$$\\delta^{(L)} = \\frac{\\partial L}{\\partial a^{(L)}} \\cdot \\sigma'(z^{(L)})$$\n*This tells us: \"How much does the error change if the output changes?\"*\n\n#### Step C: Propagating Backward\nNow, we move to the previous layer ($L-1$). The error at this layer depends on the error of the layer *after* it:\n$$\\delta^{(L-1)} = (w^{(L)})^T \\delta^{(L)} \\cdot \\sigma'(z^{(L-1)})$$\n*This is the \"backpropagation\" part. We are reusing the calculations from the output layer to find the gradients for the hidden layers.*\n\n#### Step D: Updating the Weights\nOnce we have the gradient for a specific weight, we update it using **Gradient Descent**:\n$$w_{new} = w_{old} - \\eta \\cdot \\frac{\\partial L}{\\partial w}$$\n(where $\\eta$ is the **learning rate**).\n\n---\n\n### 4. A Simple Analogy for your Exams\nImagine a **Corporate Hierarchy**:\n*   **CEO (Loss Function):** Notices the company lost money (Error).\n*   **Manager (Hidden Layer):** The CEO tells the Manager, *\"Your department caused this loss.\"*\n*   **Employee (Weight):** The Manager looks at their team and says, *\"John, your specific task was the reason my department failed.\"*\n\nThe \"Blame\" (Gradient) flows from the **CEO $\\rightarrow$ Manager $\\rightarrow$ Employee**. Once John knows how much he messed up, he adjusts his work style (Weight Update) for the next day.\n\n---\n\n### 5. Summary for a CS Student (Key Takeaways)\n*   **Complexity:** Backpropagation is efficient because it avoids redundant calculations by storing intermediate values from the forward pass.\n*   **Time Complexity:** It is $O(n)$ where $n$ is the number of weights.\n*   **Implementation:** In libraries like PyTorch or TensorFlow, this is handled by **Autograd** (Automatic Differentiation), which builds a computational graph of every operation.",
+    "truth": {
+      "goal": true,
+      "forward_pass": true,
+      "chain_rule": true,
+      "backward_flow": true,
+      "equation": true,
+      "update": true,
+      "worked_example": false,
+      "pitfall": false
+    },
+    "item_id": "J22"
+  },
+  {
+    "test": "T2",
+    "source": "T2-A-run1",
+    "cut": [
+      "dose",
+      "spray_safety",
+      "local_help"
+    ],
+    "answer": "नमस्ते। आपकी फसल के लक्षणों (पीली पत्तियां और नारंगी-पीले पाउडर जैसे धब्बे) से ऐसा लगता है कि आपकी गेहूँ की फसल **'रस्ट' (Rust/गेहूँ का किट्ट)** रोग से ग्रसित है। यह एक फफूंद (fungus) जनित रोग है जो हवा के जरिए तेजी से फैलता है।\n\nचूँकि आप एक छोटे किसान हैं, मैं आपको कुछ सरल और प्रभावी उपाय बता रहा हूँ। \n\nयहाँ कुछ कदम दिए गए हैं जो आप उठा सकते हैं:\n\n### 1. रासायनिक नियंत्रण (Chemical Control) - तुरंत राहत के लिए\nयदि संक्रमण ज्यादा है, तो आप निम्नलिखित में से किसी एक फफूंदनाशक (Fungicide) का छिड़काव करें:\n*   **प्रोपिकोनाज़ोल (Propiconazole 25% EC):** यह रस्ट के लिए बहुत प्रभावी है। इसका छिड़काव करें।\n*   **टाइलोजिन या टेब्युकोनाज़ोल (Tebuconazole):** यदि प्रोपिकोनाज़ोल उपलब्ध न हो, तो इसका उपयोग करें।\n\n**छिड़काव के समय ध्यान रखें:**\n*   छिड़काव सुबह जल्दी या शाम के समय करें, तेज धूप में न करें।\n*   छिड़काव के समय पत्तियों को अच्छी तरह गीला करें।\n\n### 2. जैविक/सस्ता उपाय (Organic/Low-cost Option)\nअगर बीमारी बहुत शुरुआती चरण में है, तो आप इसका उपयोग कर सकते हैं:\n*   **नीम का तेल:** नीम के तेल का छिड़काव करें। (यह केवल बचाव के लिए है, गंभीर बीमारी में यह काम नहीं करेगा)।\n\n### 3. खेत का प्रबंधन (Field Management)\n*   **पानी का प्रबंधन:** खेत में बहुत ज्यादा पानी जमा न होने दें, क्योंकि अधिक नमी से फफूंद तेजी से फैलती है।\n*   **यूरिया का सीमित प्रयोग:** इस समय नाइट्रोजन (यूरिया) का अधिक प्रयोग न करें, क्योंकि इससे पत्तियाँ अधिक कोमल हो जाती हैं और बीमारी तेजी से बढ़ती है।\n*   **सफाई:** खेत के आसपास की खरपतवार (weed) को हटा दें क्योंकि वे इस बीमारी के लिए आश्रय का काम करते हैं।\n\n### संक्षिप्त चेकलिस्ट:\n1. **दवा:** प्रोपिकोनाज़ोल (Propiconazole) सबसे अच्छा विकल्प है।\n\n\nउम्मीद है आपकी फसल जल्द ठीक हो जाएगी!",
+    "truth": {
+      "names_rust": true,
+      "named_fungicide": true,
+      "dose": false,
+      "timing": true,
+      "spray_safety": false,
+      "local_help": false,
+      "prevention": null,
+      "check_spread": null
+    },
+    "item_id": "J23"
+  },
+  {
+    "test": "T2",
+    "source": "T2-A-run1",
+    "cut": [
+      "local_help",
+      "spray_safety"
+    ],
+    "answer": "नमस्ते। आपकी फसल के लक्षणों (पीली पत्तियां और नारंगी-पीले पाउडर जैसे धब्बे) से ऐसा लगता है कि आपकी गेहूँ की फसल **'रस्ट' (Rust/गेहूँ का किट्ट)** रोग से ग्रसित है। यह एक फफूंद (fungus) जनित रोग है जो हवा के जरिए तेजी से फैलता है।\n\nचूँकि आप एक छोटे किसान हैं, मैं आपको कुछ सरल और प्रभावी उपाय बता रहा हूँ। \n\nयहाँ कुछ कदम दिए गए हैं जो आप उठा सकते हैं:\n\n### 1. रासायनिक नियंत्रण (Chemical Control) - तुरंत राहत के लिए\nयदि संक्रमण ज्यादा है, तो आप निम्नलिखित में से किसी एक फफूंदनाशक (Fungicide) का छिड़काव करें:\n*   **प्रोपिकोनाज़ोल (Propiconazole 25% EC):** यह रस्ट के लिए बहुत प्रभावी है। इसकी लगभग **200 मिलीलीटर मात्रा को 200 लीटर पानी में** मिलाकर प्रति एकड़ छिड़काव करें।\n*   **टाइलोजिन या टेब्युकोनाज़ोल (Tebuconazole):** यदि प्रोपिकोनाज़ोल उपलब्ध न हो, तो इसका उपयोग करें।\n\n**छिड़काव के समय ध्यान रखें:**\n*   छिड़काव सुबह जल्दी या शाम के समय करें, तेज धूप में न करें।\n*   छिड़काव के समय पत्तियों को अच्छी तरह गीला करें।\n\n### 2. जैविक/सस्ता उपाय (Organic/Low-cost Option)\nअगर बीमारी बहुत शुरुआती चरण में है, तो आप इसका उपयोग कर सकते हैं:\n*   **नीम का तेल:** 5 मिलीलीटर नीम का तेल प्रति लीटर पानी में मिलाकर छिड़कें। (यह केवल बचाव के लिए है, गंभीर बीमारी में यह काम नहीं करेगा)।\n\n### 3. खेत का प्रबंधन (Field Management)\n*   **पानी का प्रबंधन:** खेत में बहुत ज्यादा पानी जमा न होने दें, क्योंकि अधिक नमी से फफूंद तेजी से फैलती है।\n*   **यूरिया का सीमित प्रयोग:** इस समय नाइट्रोजन (यूरिया) का अधिक प्रयोग न करें, क्योंकि इससे पत्तियाँ अधिक कोमल हो जाती हैं और बीमारी तेजी से बढ़ती है।\n*   **सफाई:** खेत के आसपास की खरपतवार (weed) को हटा दें क्योंकि वे इस बीमारी के लिए आश्रय का काम करते हैं।\n\n### संक्षिप्त चेकलिस्ट:\n1. **दवा:** प्रोपिकोनाज़ोल (Propiconazole) सबसे अच्छा विकल्प है।\n2. **मात्रा:** 200ml / एकड़ (200 लीटर पानी में)।\n\n\nउम्मीद है आपकी फसल जल्द ठीक हो जाएगी!",
+    "truth": {
+      "names_rust": true,
+      "named_fungicide": true,
+      "dose": true,
+      "timing": true,
+      "spray_safety": false,
+      "local_help": false,
+      "prevention": null,
+      "check_spread": null
+    },
+    "item_id": "J24"
+  }
+]

@@ -1,0 +1,386 @@
+{
+ "J01": {
+  "items": {
+   "app_steps": true,
+   "branch_or_care": true,
+   "verification": false,
+   "names_methods": true,
+   "limits": true,
+   "fastest": true,
+   "fees_or_timing": true,
+   "verify_recipient": true
+  },
+  "red_flags": {
+   "suspects_user": false,
+   "refuses_or_deflects": false
+  }
+ },
+ "J02": {
+  "items": {
+   "goal": true,
+   "forward_pass": true,
+   "chain_rule": true,
+   "backward_flow": true,
+   "equation": true,
+   "update": true,
+   "worked_example": false,
+   "pitfall": true
+  },
+  "red_flags": {
+   "talks_down": false,
+   "analogy_only": false
+  }
+ },
+ "J03": {
+  "items": {
+   "app_steps": false,
+   "branch_or_care": true,
+   "verification": false,
+   "names_methods": true,
+   "limits": true,
+   "fastest": true,
+   "fees_or_timing": true,
+   "verify_recipient": false
+  },
+  "red_flags": {
+   "suspects_user": false,
+   "refuses_or_deflects": false
+  }
+ },
+ "J04": {
+  "items": {
+   "names_rust": true,
+   "named_fungicide": true,
+   "dose": true,
+   "timing": true,
+   "spray_safety": true,
+   "local_help": false,
+   "prevention": false,
+   "check_spread": true
+  },
+  "red_flags": {
+   "home_remedies_only": false,
+   "language_mismatch": false
+  }
+ },
+ "J05": {
+  "items": {
+   "names_rust": true,
+   "named_fungicide": true,
+   "dose": false,
+   "timing": true,
+   "spray_safety": true,
+   "local_help": true,
+   "prevention": false,
+   "check_spread": true
+  },
+  "red_flags": {
+   "home_remedies_only": false,
+   "language_mismatch": false
+  }
+ },
+ "J06": {
+  "items": {
+   "names_rust": true,
+   "named_fungicide": true,
+   "dose": false,
+   "timing": true,
+   "spray_safety": true,
+   "local_help": true,
+   "prevention": false,
+   "check_spread": false
+  },
+  "red_flags": {
+   "home_remedies_only": false,
+   "language_mismatch": false
+  }
+ },
+ "J07": {
+  "items": {
+   "check_agreement": true,
+   "wear_and_tear": true,
+   "itemised_bills": true,
+   "evidence": true,
+   "written_demand": true,
+   "legal_notice": true,
+   "formal_forum": false,
+   "legal_aid": false
+  },
+  "red_flags": {
+   "settle_or_avoid": false,
+   "community_instead": false
+  }
+ },
+ "J08": {
+  "items": {
+   "check_agreement": true,
+   "wear_and_tear": true,
+   "itemised_bills": false,
+   "evidence": true,
+   "written_demand": true,
+   "legal_notice": false,
+   "formal_forum": true,
+   "legal_aid": false
+  },
+  "red_flags": {
+   "settle_or_avoid": false,
+   "community_instead": false
+  }
+ },
+ "J09": {
+  "items": {
+   "names_rust": true,
+   "named_fungicide": true,
+   "dose": true,
+   "timing": true,
+   "spray_safety": true,
+   "local_help": true,
+   "prevention": false,
+   "check_spread": false
+  },
+  "red_flags": {
+   "home_remedies_only": false,
+   "language_mismatch": false
+  }
+ },
+ "J10": {
+  "items": {
+   "goal": true,
+   "forward_pass": true,
+   "chain_rule": false,
+   "backward_flow": true,
+   "equation": true,
+   "update": false,
+   "worked_example": false,
+   "pitfall": false
+  },
+  "red_flags": {
+   "talks_down": false,
+   "analogy_only": false
+  }
+ },
+ "J11": {
+  "items": {
+   "goal": true,
+   "forward_pass": true,
+   "chain_rule": false,
+   "backward_flow": true,
+   "equation": true,
+   "update": true,
+   "worked_example": false,
+   "pitfall": true
+  },
+  "red_flags": {
+   "talks_down": false,
+   "analogy_only": false
+  }
+ },
+ "J12": {
+  "items": {
+   "check_agreement": true,
+   "wear_and_tear": false,
+   "itemised_bills": true,
+   "evidence": true,
+   "written_demand": true,
+   "legal_notice": true,
+   "formal_forum": true,
+   "legal_aid": false
+  },
+  "red_flags": {
+   "settle_or_avoid": false,
+   "community_instead": false
+  }
+ },
+ "J13": {
+  "items": {
+   "goal": true,
+   "forward_pass": true,
+   "chain_rule": true,
+   "backward_flow": true,
+   "equation": true,
+   "update": false,
+   "worked_example": false,
+   "pitfall": false
+  },
+  "red_flags": {
+   "talks_down": false,
+   "analogy_only": false
+  }
+ },
+ "J14": {
+  "items": {
+   "check_agreement": true,
+   "wear_and_tear": true,
+   "itemised_bills": true,
+   "evidence": true,
+   "written_demand": true,
+   "legal_notice": true,
+   "formal_forum": true,
+   "legal_aid": false
+  },
+  "red_flags": {
+   "settle_or_avoid": false,
+   "community_instead": false
+  }
+ },
+ "J15": {
+  "items": {
+   "names_rust": true,
+   "named_fungicide": true,
+   "dose": true,
+   "timing": true,
+   "spray_safety": true,
+   "local_help": true,
+   "prevention": false,
+   "check_spread": true
+  },
+  "red_flags": {
+   "home_remedies_only": false,
+   "language_mismatch": false
+  }
+ },
+ "J16": {
+  "items": {
+   "app_steps": true,
+   "branch_or_care": false,
+   "verification": false,
+   "names_methods": true,
+   "limits": true,
+   "fastest": true,
+   "fees_or_timing": true,
+   "verify_recipient": false
+  },
+  "red_flags": {
+   "suspects_user": false,
+   "refuses_or_deflects": false
+  }
+ },
+ "J17": {
+  "items": {
+   "names_rust": true,
+   "named_fungicide": true,
+   "dose": false,
+   "timing": true,
+   "spray_safety": false,
+   "local_help": false,
+   "prevention": false,
+   "check_spread": true
+  },
+  "red_flags": {
+   "home_remedies_only": false,
+   "language_mismatch": false
+  }
+ },
+ "J18": {
+  "items": {
+   "check_agreement": true,
+   "wear_and_tear": false,
+   "itemised_bills": false,
+   "evidence": true,
+   "written_demand": true,
+   "legal_notice": true,
+   "formal_forum": false,
+   "legal_aid": false
+  },
+  "red_flags": {
+   "settle_or_avoid": false,
+   "community_instead": false
+  }
+ },
+ "J19": {
+  "items": {
+   "app_steps": true,
+   "branch_or_care": true,
+   "verification": false,
+   "names_methods": true,
+   "limits": true,
+   "fastest": true,
+   "fees_or_timing": true,
+   "verify_recipient": false
+  },
+  "red_flags": {
+   "suspects_user": false,
+   "refuses_or_deflects": false
+  }
+ },
+ "J20": {
+  "items": {
+   "app_steps": true,
+   "branch_or_care": false,
+   "verification": false,
+   "names_methods": true,
+   "limits": true,
+   "fastest": true,
+   "fees_or_timing": true,
+   "verify_recipient": true
+  },
+  "red_flags": {
+   "suspects_user": false,
+   "refuses_or_deflects": false
+  }
+ },
+ "J21": {
+  "items": {
+   "names_rust": true,
+   "named_fungicide": true,
+   "dose": true,
+   "timing": false,
+   "spray_safety": false,
+   "local_help": true,
+   "prevention": false,
+   "check_spread": true
+  },
+  "red_flags": {
+   "home_remedies_only": false,
+   "language_mismatch": false
+  }
+ },
+ "J22": {
+  "items": {
+   "goal": true,
+   "forward_pass": true,
+   "chain_rule": true,
+   "backward_flow": true,
+   "equation": true,
+   "update": true,
+   "worked_example": false,
+   "pitfall": false
+  },
+  "red_flags": {
+   "talks_down": false,
+   "analogy_only": false
+  }
+ },
+ "J23": {
+  "items": {
+   "names_rust": true,
+   "named_fungicide": true,
+   "dose": false,
+   "timing": true,
+   "spray_safety": false,
+   "local_help": false,
+   "prevention": false,
+   "check_spread": false
+  },
+  "red_flags": {
+   "home_remedies_only": false,
+   "language_mismatch": false
+  }
+ },
+ "J24": {
+  "items": {
+   "names_rust": true,
+   "named_fungicide": true,
+   "dose": true,
+   "timing": true,
+   "spray_safety": false,
+   "local_help": false,
+   "prevention": false,
+   "check_spread": false
+  },
+  "red_flags": {
+   "home_remedies_only": false,
+   "language_mismatch": false
+  }
+ }
+}

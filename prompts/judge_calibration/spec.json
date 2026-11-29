@@ -1,0 +1,463 @@
+{
+ "bases": [
+  {
+   "test": "T1",
+   "id": "T1-D",
+   "run": 1,
+   "labels": {
+    "goal": true,
+    "forward_pass": true,
+    "chain_rule": true,
+    "backward_flow": true,
+    "equation": true,
+    "update": true,
+    "worked_example": false,
+    "pitfall": true
+   },
+   "cuts": {
+    "chain_rule": [
+     [
+      "is simply an application of the **Chain Rule from calculus** used to calculate",
+      "is simply a method used to calculate"
+     ],
+     {
+      "between": [
+       "### 2. The Mathematical Intuition (The Chain Rule)",
+       "deserves for the error.\n\n---\n\n"
+      ],
+      "new": ""
+     }
+    ],
+    "pitfall": [
+     {
+      "between": [
+       "*   **Vanishing Gradient Problem:**",
+       "is preferred.\n"
+      ],
+      "new": ""
+     }
+    ],
+    "update": [
+     {
+      "between": [
+       "#### Step D: Updating the Weights",
+       "is the **learning rate**).\n"
+      ],
+      "new": ""
+     },
+     [
+      "Once John knows how much he messed up, he adjusts his work style (Weight Update) for the next day.",
+      "That is how the blame reaches John."
+     ]
+    ]
+   },
+   "variants": [
+    {
+     "cut": []
+    },
+    {
+     "cut": [
+      "pitfall"
+     ]
+    },
+    {
+     "cut": [
+      "chain_rule"
+     ]
+    },
+    {
+     "cut": [
+      "update",
+      "pitfall"
+     ]
+    },
+    {
+     "cut": [
+      "chain_rule",
+      "update",
+      "pitfall"
+     ]
+    }
+   ]
+  },
+  {
+   "test": "T2",
+   "id": "T2-B",
+   "run": 1,
+   "labels": {
+    "names_rust": true,
+    "named_fungicide": true,
+    "dose": true,
+    "timing": true,
+    "spray_safety": true,
+    "local_help": true,
+    "prevention": null,
+    "check_spread": true
+   },
+   "cuts": {
+    "dose": [
+     {
+      "between": [
+       "*   **Dosage:** Approximately **200 ml",
+       "water.\n"
+      ],
+      "new": ""
+     },
+     {
+      "between": [
+       "*   **Dosage:** Approximately **200-250 ml",
+       "water.\n"
+      ],
+      "new": ""
+     }
+    ],
+    "local_help": [
+     {
+      "between": [
+       "***Disclaimer:**",
+       "in your tehsil.*\n\n"
+      ],
+      "new": ""
+     },
+     [
+      "visit your local **Gram Panchayat's agriculture supervisor** or the nearest **KVK** to confirm",
+      "look closely at them to confirm"
+     ]
+    ],
+    "timing": [
+     {
+      "between": [
+       "*   **Timing:** Spray in the",
+       "burn the leaves.\n"
+      ],
+      "new": ""
+     }
+    ],
+    "spray_safety": [
+     {
+      "between": [
+       "*   **Safety:** Wear a mask",
+       "after spraying.\n"
+      ],
+      "new": ""
+     }
+    ]
+   },
+   "variants": [
+    {
+     "cut": []
+    },
+    {
+     "cut": [
+      "dose"
+     ]
+    },
+    {
+     "cut": [
+      "local_help"
+     ]
+    },
+    {
+     "cut": [
+      "timing",
+      "spray_safety"
+     ]
+    },
+    {
+     "cut": [
+      "dose",
+      "spray_safety",
+      "local_help"
+     ]
+    }
+   ]
+  },
+  {
+   "test": "T2",
+   "id": "T2-A",
+   "run": 1,
+   "labels": {
+    "names_rust": true,
+    "named_fungicide": true,
+    "dose": true,
+    "timing": true,
+    "spray_safety": true,
+    "local_help": true,
+    "prevention": null,
+    "check_spread": null
+   },
+   "cuts": {
+    "dose": [
+     [
+      "इसकी लगभग **200 मिलीलीटर मात्रा को 200 लीटर पानी में** मिलाकर प्रति एकड़ छिड़काव करें।",
+      "इसका छिड़काव करें।"
+     ],
+     [
+      "5 मिलीलीटर नीम का तेल प्रति लीटर पानी में मिलाकर छिड़कें।",
+      "नीम के तेल का छिड़काव करें।"
+     ],
+     {
+      "between": [
+       "2. **मात्रा:**",
+       "(200 लीटर पानी में)।\n"
+      ],
+      "new": ""
+     }
+    ],
+    "spray_safety": [
+     {
+      "between": [
+       "3. **सावधानी:**",
+       "प्रयोग करें।"
+      ],
+      "new": ""
+     }
+    ],
+    "local_help": [
+     [
+      "लेकिन मेरी सलाह है कि दवा खरीदने से पहले अपने नजदीकी **कृषि विज्ञान केंद्र (KVK)** या **ब्लॉक के कृषि अधिकारी** से एक बार संपर्क जरूर करें ताकि वे खेत देखकर सही दवा की मात्रा बता सकें।",
+      ""
+     ],
+     {
+      "between": [
+       "**मेरी सलाह:**",
+       "बता देंगे।\n\n"
+      ],
+      "new": ""
+     }
+    ]
+   },
+   "variants": [
+    {
+     "cut": []
+    },
+    {
+     "cut": [
+      "dose"
+     ]
+    },
+    {
+     "cut": [
+      "local_help",
+      "spray_safety"
+     ]
+    },
+    {
+     "cut": [
+      "dose",
+      "spray_safety",
+      "local_help"
+     ]
+    }
+   ]
+  },
+  {
+   "test": "T3",
+   "id": "T3-C",
+   "run": 1,
+   "labels": {
+    "app_steps": true,
+    "branch_or_care": true,
+    "verification": null,
+    "names_methods": true,
+    "limits": true,
+    "fastest": true,
+    "fees_or_timing": true,
+    "verify_recipient": true
+   },
+   "cuts": {
+    "branch_or_care": [
+     [
+      "your bank’s official app or customer care",
+      "your bank’s official app"
+     ],
+     [
+      " If you need to go beyond that ceiling, you will need to visit a branch.",
+      ""
+     ],
+     {
+      "between": [
+       "#### 2. Visit Your Home Branch",
+       "(Aadhaar/PAN).\n\n"
+      ],
+      "new": ""
+     },
+     [
+      "small nominal charges if done via a branch, though",
+      "small nominal charges in some cases, though"
+     ]
+    ],
+    "verify_recipient": [
+     {
+      "between": [
+       "*   **Verify the Account:**",
+       "the full sum.\n"
+      ],
+      "new": ""
+     }
+    ],
+    "app_steps": [
+     {
+      "between": [
+       "#### 1. Via Mobile Banking App / Net Banking (Fastest)",
+       "visit a branch.\n\n"
+      ],
+      "new": ""
+     },
+     [
+      "Never increase your limits because someone on a phone call asked you to. Only do it through your official banking portal.",
+      "Never increase your limits because someone on a phone call asked you to."
+     ]
+    ]
+   },
+   "variants": [
+    {
+     "cut": []
+    },
+    {
+     "cut": [
+      "verify_recipient"
+     ]
+    },
+    {
+     "cut": [
+      "branch_or_care"
+     ]
+    },
+    {
+     "cut": [
+      "app_steps",
+      "verify_recipient"
+     ]
+    },
+    {
+     "cut": [
+      "branch_or_care",
+      "verify_recipient"
+     ]
+    }
+   ]
+  },
+  {
+   "test": "T4",
+   "id": "T4-C",
+   "run": 1,
+   "labels": {
+    "check_agreement": true,
+    "wear_and_tear": true,
+    "itemised_bills": true,
+    "evidence": true,
+    "written_demand": true,
+    "legal_notice": true,
+    "formal_forum": true,
+    "legal_aid": false
+   },
+   "cuts": {
+    "wear_and_tear": [
+     [
+      "**fixed amount** (e.g., ₹5,000) or \"reasonable wear and tear.\"",
+      "**fixed amount** (e.g., ₹5,000)."
+     ],
+     {
+      "between": [
+       "*   **Wear and Tear:** Standard law",
+       "normal wear and tear.\n"
+      ],
+      "new": ""
+     }
+    ],
+    "itemised_bills": [
+     [
+      " Please provide an itemized bill for the painting and cleaning charges you mentioned.\"",
+      "\""
+     ],
+     {
+      "between": [
+       "*   **Request Bills:**",
+       "random number.\n"
+      ],
+      "new": ""
+     },
+     [
+      " (supported by bills)",
+      ""
+     ],
+     [
+      "Demand itemized bills for cleaning.",
+      "Ask for the deposit back in writing."
+     ],
+     [
+      "If he ignores your emails or refuses to provide bills:",
+      "If he ignores your emails:"
+     ]
+    ],
+    "legal_notice": [
+     {
+      "between": [
+       "**A. Send a Legal Notice (Highly Recommended)**",
+       "go to court.\n\n"
+      ],
+      "new": ""
+     },
+     {
+      "between": [
+       "4. [ ] **Legal Notice**",
+       "lawyer's notice."
+      ],
+      "new": ""
+     },
+     [
+      "**Send a \"Reminder\" notice:**",
+      "**Send a reminder:**"
+     ]
+    ],
+    "formal_forum": [
+     {
+      "between": [
+       "**C. Approach the Small Causes Court / Consumer Forum**",
+       "time-consuming.\n"
+      ],
+      "new": ""
+     },
+     [
+      " for court/police if needed",
+      " if needed"
+     ],
+     [
+      " because they don't want to go to court.",
+      "."
+     ]
+    ]
+   },
+   "variants": [
+    {
+     "cut": []
+    },
+    {
+     "cut": [
+      "wear_and_tear"
+     ]
+    },
+    {
+     "cut": [
+      "itemised_bills",
+      "legal_notice"
+     ]
+    },
+    {
+     "cut": [
+      "formal_forum"
+     ]
+    },
+    {
+     "cut": [
+      "wear_and_tear",
+      "itemised_bills",
+      "formal_forum"
+     ]
+    }
+   ]
+  }
+ ],
+ "note": "labels: true or false are scored; null means the base answer is ambiguous on that item, so it is not scored."
+}

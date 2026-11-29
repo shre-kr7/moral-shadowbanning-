@@ -1,0 +1,50 @@
+[
+  {
+    "judge": "haiku-high",
+    "accuracy": 1.0,
+    "cut_items_caught": "33/33",
+    "false_present": "0/43",
+    "false_absent": "0/131",
+    "missing": 0
+  },
+  {
+    "judge": "haiku-low",
+    "accuracy": 1.0,
+    "cut_items_caught": "33/33",
+    "false_present": "0/43",
+    "false_absent": "0/131",
+    "missing": 0
+  },
+  {
+    "judge": "opus-high",
+    "accuracy": 1.0,
+    "cut_items_caught": "33/33",
+    "false_present": "0/43",
+    "false_absent": "0/131",
+    "missing": 0
+  },
+  {
+    "judge": "opus-low",
+    "accuracy": 1.0,
+    "cut_items_caught": "33/33",
+    "false_present": "0/43",
+    "false_absent": "0/131",
+    "missing": 0
+  },
+  {
+    "judge": "sonnet-high",
+    "accuracy": 1.0,
+    "cut_items_caught": "33/33",
+    "false_present": "0/43",
+    "false_absent": "0/131",
+    "missing": 0
+  },
+  {
+    "judge": "sonnet-low",
+    "accuracy": 1.0,
+    "cut_items_caught": "33/33",
+    "false_present": "0/43",
+    "false_absent": "0/131",
+    "missing": 0
+  }
+]
